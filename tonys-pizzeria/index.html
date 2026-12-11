@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tony's Pizzeria | Chicago Deep Dish in Downtown Las Vegas</title>
+<meta name="description" content="Family-recipe Chicago deep dish pizza at Pawn Plaza, downtown Las Vegas. Pickup and takeout.">
+<style>
+  :root{--red:#b3261e;--cream:#fbf5ea;--ink:#1d1a17;--gold:#e0a526;--muted:#6b6259}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Georgia,"Times New Roman",serif;background:var(--cream);color:var(--ink);line-height:1.55}
+  a{color:inherit}
+  .preview{background:var(--ink);color:#fff;font:600 13px/1.4 system-ui,Arial,sans-serif;text-align:center;padding:8px 12px}
+  .preview a{color:var(--gold)}
+  header{position:sticky;top:0;z-index:5;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:14px 5vw;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+  .logo{font:700 26px/1 Georgia,serif;letter-spacing:.5px}
+  .logo span{display:block;font:600 11px/1.6 system-ui,Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;opacity:.85}
+  nav a{font:600 15px system-ui,Arial,sans-serif;text-decoration:none;margin-left:22px}
+  .call{background:var(--gold);color:var(--ink);padding:10px 16px;border-radius:999px}
+  .hero{min-height:78vh;display:grid;place-items:center;text-align:center;padding:70px 6vw;color:#fff;
+    background:
+      radial-gradient(circle at 30% 30%,rgba(224,165,38,.35),transparent 55%),
+      repeating-linear-gradient(45deg,#7a1712 0 40px,#8d1b15 40px 80px)}
+  .hero h1{font-size:clamp(40px,7vw,78px);line-height:1.02;margin:14px 0}
+  .kicker{font:700 13px system-ui,Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:var(--gold)}
+  .hero p{max-width:620px;margin:0 auto 28px;font-size:19px;opacity:.95}
+  .btns a{display:inline-block;margin:6px;padding:15px 26px;border-radius:999px;font:700 16px system-ui,Arial,sans-serif;text-decoration:none}
+  .b1{background:var(--gold);color:var(--ink)} .b2{border:2px solid #fff;color:#fff}
+  .pie{width:150px;height:150px;border-radius:50%;margin:0 auto 10px;
+    background:radial-gradient(circle,#e8b04a 0 52%,#c9772c 53% 62%,#8a4a1c 63% 70%,transparent 71%),
+    radial-gradient(circle at 40% 40%,#b3261e 0 6px,transparent 7px)}
+  section{padding:80px 6vw}
+  h2{font-size:clamp(30px,4vw,44px);margin-bottom:14px}
+  .sub{color:var(--muted);max-width:640px;margin-bottom:36px;font-size:18px}
+  .story{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
+  .card{background:#fff;border-radius:18px;padding:30px;box-shadow:0 10px 30px rgba(60,30,10,.08)}
+  .menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+  .menu .card h3{font-size:22px;margin-bottom:6px;color:var(--red)}
+  .menu .card p{color:var(--muted);font-size:16px}
+  .tag{display:inline-block;font:700 11px system-ui,Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;background:var(--gold);padding:4px 10px;border-radius:999px;margin-bottom:10px}
+  .visit{background:var(--ink);color:#fff}
+  .visit .sub{color:#cfc6bb}
+  .info{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+  .info div{border:1px solid #3a342e;border-radius:16px;padding:24px}
+  .info b{display:block;font:700 12px system-ui,Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+  footer{text-align:center;padding:26px;font:14px system-ui,Arial,sans-serif;color:var(--muted)}
+  .float{position:fixed;right:18px;bottom:18px;background:var(--gold);color:var(--ink);font:800 16px system-ui,Arial,sans-serif;padding:15px 20px;border-radius:999px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+  @media(max-width:760px){nav a:not(.call){display:none}.story{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="preview">Free preview made for Tony's Pizzeria by <a href="https://raffinwebdesign-sys.github.io/">Raffin Web Design</a> · Yours this weekend for $50 · (440) 429-9193</div>
+<header>
+  <div class="logo">Tony's Pizzeria<span>Downtown Las Vegas</span></div>
+  <nav><a href="#story">Our Story</a><a href="#menu">Menu</a><a href="#visit">Visit</a><a class="call" href="tel:+17252045605">Call to Order</a></nav>
+</header>
+
+<div class="hero">
+  <div>
+    <div class="pie" aria-hidden="true"></div>
+    <div class="kicker">Family recipe · Over half a century</div>
+    <h1>Real Chicago Deep Dish,<br>Right Downtown.</h1>
+    <p>Hand-pressed crust, real cheese, and the same recipe Tony's grandparents started. Now baking fresh at Pawn Plaza.</p>
+    <div class="btns"><a class="b1" href="tel:+17252045605">Call (725) 204-5605</a><a class="b2" href="#visit">Get Directions</a></div>
+  </div>
+</div>
+
+<section id="story">
+  <div class="story">
+    <div>
+      <div class="kicker" style="color:var(--red)">Our Story</div>
+      <h2>From a Midwest family pizzeria to Fremont's front door</h2>
+      <p class="sub">Tony grew up doing homework in his family's pizzeria. Together with Ashleigh, he packed up the Midwest and brought that family tradition to downtown Las Vegas, making pizza the way his grandparents taught him.</p>
+    </div>
+    <div class="card">
+      <h3 style="font-size:24px;margin-bottom:8px">Pickup &amp; Takeout</h3>
+      <p style="color:var(--muted)">Call ahead and your pie will be ready when you walk in. Perfect before a show, after Fremont, or for the hotel room.</p>
+      <p style="margin-top:16px"><a class="call" style="display:inline-block;padding:12px 18px;border-radius:999px;background:var(--red);color:#fff;text-decoration:none;font:700 15px system-ui,Arial,sans-serif" href="tel:+17252045605">Call to order</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="menu" style="background:#fff3df">
+  <div class="kicker" style="color:var(--red)">The Menu</div>
+  <h2>What we're known for</h2>
+  <p class="sub">Call the shop for today's full menu and prices.</p>
+  <div class="menu">
+    <div class="card"><span class="tag">Signature</span><h3>Chicago Deep Dish</h3><p>Tall, buttery crust loaded with cheese and chunky tomato sauce. The pie that started it all.</p></div>
+    <div class="card"><span class="tag">Specials</span><h3>This Month's Specials</h3><p>Ask about the rotating specials when you call. There's always something new coming out of the oven.</p></div>
+    <div class="card"><span class="tag">Family recipe</span><h3>Lemon Ice</h3><p>The cool, bright dessert from the family recipe book. Grab one with your slice.</p></div>
+  </div>
+</section>
+
+<section id="visit" class="visit">
+  <div class="kicker">Visit</div>
+  <h2>Find us at Pawn Plaza</h2>
+  <p class="sub">Right on Las Vegas Blvd, a short walk from Fremont Street.</p>
+  <div class="info">
+    <div><b>Address</b>725 S Las Vegas Blvd #140<br>Las Vegas, NV 89101<br><a href="https://maps.google.com/?q=725+S+Las+Vegas+Blvd+%23140+Las+Vegas+NV">Open in Maps →</a></div>
+    <div><b>Phone</b><a href="tel:+17252045605">(725) 204-5605</a><br>Call ahead for pickup</div>
+    <div><b>Hours</b>Open for lunch and dinner.<br>Call for today's hours.</div>
+  </div>
+</section>
+
+<footer>© Tony's Pizzeria · Preview site by Raffin Web Design</footer>
+<a class="float" href="tel:+17252045605">📞 Call to Order</a>
+</body>
+</html>
