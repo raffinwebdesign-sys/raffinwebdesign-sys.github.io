@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Milli's Cuisine | Catfish, Egg Rolls &amp; Soul Food in Memphis</title>
+<meta name="description" content="Catfish platters, seafood egg rolls and prime rib burgers on E Person Ave, Memphis.">
+<style>
+  :root{--red:#b3261e;--cream:#fbf5ea;--ink:#1d1a17;--gold:#e0a526;--muted:#6b6259}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Georgia,"Times New Roman",serif;background:var(--cream);color:var(--ink);line-height:1.55}
+  a{color:inherit}
+  .preview{background:var(--ink);color:#fff;font:600 13px/1.4 system-ui,Arial,sans-serif;text-align:center;padding:8px 12px}
+  .preview a{color:var(--gold)}
+  header{position:sticky;top:0;z-index:5;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:14px 5vw;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+  .logo{font:700 26px/1 Georgia,serif;letter-spacing:.5px}
+  .logo span{display:block;font:600 11px/1.6 system-ui,Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;opacity:.85}
+  nav a{font:600 15px system-ui,Arial,sans-serif;text-decoration:none;margin-left:22px}
+  .call{background:var(--gold);color:var(--ink);padding:10px 16px;border-radius:999px}
+  .hero{min-height:78vh;display:grid;place-items:center;text-align:center;padding:70px 6vw;color:#fff;
+    background:
+      radial-gradient(circle at 30% 30%,rgba(224,165,38,.35),transparent 55%),
+      repeating-linear-gradient(45deg,#7a1712 0 40px,#8d1b15 40px 80px)}
+  .hero h1{font-size:clamp(40px,7vw,78px);line-height:1.02;margin:14px 0}
+  .kicker{font:700 13px system-ui,Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:var(--gold)}
+  .hero p{max-width:620px;margin:0 auto 28px;font-size:19px;opacity:.95}
+  .btns a{display:inline-block;margin:6px;padding:15px 26px;border-radius:999px;font:700 16px system-ui,Arial,sans-serif;text-decoration:none}
+  .b1{background:var(--gold);color:var(--ink)} .b2{border:2px solid #fff;color:#fff}
+  .pie{width:150px;height:150px;border-radius:50%;margin:0 auto 10px;
+    background:radial-gradient(circle,#e8b04a 0 52%,#c9772c 53% 62%,#8a4a1c 63% 70%,transparent 71%),
+    radial-gradient(circle at 40% 40%,#b3261e 0 6px,transparent 7px)}
+  section{padding:80px 6vw}
+  h2{font-size:clamp(30px,4vw,44px);margin-bottom:14px}
+  .sub{color:var(--muted);max-width:640px;margin-bottom:36px;font-size:18px}
+  .story{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
+  .card{background:#fff;border-radius:18px;padding:30px;box-shadow:0 10px 30px rgba(60,30,10,.08)}
+  .menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+  .menu .card h3{font-size:22px;margin-bottom:6px;color:var(--red)}
+  .menu .card p{color:var(--muted);font-size:16px}
+  .tag{display:inline-block;font:700 11px system-ui,Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;background:var(--gold);padding:4px 10px;border-radius:999px;margin-bottom:10px}
+  .visit{background:var(--ink);color:#fff}
+  .visit .sub{color:#cfc6bb}
+  .info{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+  .info div{border:1px solid #3a342e;border-radius:16px;padding:24px}
+  .info b{display:block;font:700 12px system-ui,Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+  footer{text-align:center;padding:26px;font:14px system-ui,Arial,sans-serif;color:var(--muted)}
+  .float{position:fixed;right:18px;bottom:18px;background:var(--gold);color:var(--ink);font:800 16px system-ui,Arial,sans-serif;padding:15px 20px;border-radius:999px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+  @media(max-width:760px){nav a:not(.call){display:none}.story{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="preview">Free preview made for Milli's Cuisine by <a href="https://raffinwebdesign-sys.github.io/">Raffin Web Design</a> · Yours this weekend for $50 · (440) 429-9193</div>
+<header>
+  <div class="logo">Milli's Cuisine<span>Memphis, TN</span></div>
+  <nav><a href="#story">Our Story</a><a href="#menu">Menu</a><a href="#visit">Visit</a><a class="call" href="tel:+19012460385">Call to Order</a></nav>
+</header>
+
+<div class="hero">
+  <div>
+    <div class="pie" aria-hidden="true"></div>
+    <div class="kicker">Memphis · E Person Ave</div>
+    <h1>Catfish, Egg Rolls<br>&amp; Real Comfort Food.</h1>
+    <p>Golden fried catfish platters, loaded seafood egg rolls and prime rib steak burgers, made fresh and ready for pickup.</p>
+    <div class="btns"><a class="b1" href="tel:+19012460385">Call (901) 246-0385</a><a class="b2" href="#menu">See the Menu</a></div>
+  </div>
+</div>
+
+<section id="story">
+  <div class="story">
+    <div>
+      <div class="kicker" style="color:var(--red)">About Milli's</div>
+      <h2>Big plates. Bold flavor. Made to order.</h2>
+      <p class="sub">From the Milli's Special to the homemade strawberry shortcake, everything is made fresh in the kitchen on E Person Ave. Call ahead and your order will be hot and ready when you pull up.</p>
+    </div>
+    <div class="card">
+      <h3 style="font-size:24px;margin-bottom:8px">Pickup &amp; Delivery</h3>
+      <p style="color:var(--muted)">Call the kitchen to order for pickup, or order online for delivery.</p>
+      <p style="margin-top:16px"><a style="display:inline-block;padding:12px 18px;border-radius:999px;background:var(--red);color:#fff;text-decoration:none;font:700 15px system-ui,Arial,sans-serif" href="tel:+19012460385">Call to order</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="menu" style="background:#fff3df">
+  <div class="kicker" style="color:var(--red)">The Menu</div>
+  <h2>Customer favorites</h2>
+  <p class="sub">Prices may change. Call for today's full menu.</p>
+  <div class="menu">
+    <div class="card"><span class="tag">House favorite</span><h3>Milli's Special · $22</h3><p>2 pieces of catfish, 2 egg rolls (seafood and philly steak) and fries.</p></div>
+    <div class="card"><span class="tag">Seafood</span><h3>Lump Crab, Crawfish &amp; Shrimp Egg Roll · $15</h3><p>Deep fried and packed with a savory seafood blend.</p></div>
+    <div class="card"><span class="tag">Platters</span><h3>Catfish Platter · $20 / $23</h3><p>2 or 3 pieces of golden fried catfish.</p></div>
+    <div class="card"><span class="tag">Combos</span><h3>I-240 Special · $20</h3><p>Prime rib steak burger, 2 egg rolls and fries.</p></div>
+    <div class="card"><span class="tag">Combos</span><h3>Philly Steak, Wings &amp; Fries · $22</h3><p>One of the most-ordered combos on the menu.</p></div>
+    <div class="card"><span class="tag">Dessert</span><h3>Homemade Strawberry Shortcake · $5</h3><p>The #1 most-liked item. Save room.</p></div>
+  </div>
+</section>
+
+<section id="visit" class="visit">
+  <div class="kicker">Visit</div>
+  <h2>Come see us on E Person Ave</h2>
+  <p class="sub">Easy to find, quick pickup.</p>
+  <div class="info">
+    <div><b>Address</b>2019 E Person Ave<br>Memphis, TN 38114<br><a href="https://maps.google.com/?q=2019+E+Person+Ave+Memphis+TN+38114">Open in Maps →</a></div>
+    <div><b>Phone</b><a href="tel:+19012460385">(901) 246-0385</a><br>Call ahead for pickup</div>
+    <div><b>Hours</b>Open for lunch and early dinner.<br>Call for today's hours.</div>
+  </div>
+</section>
+
+<footer>© Milli's Cuisine · Preview site by Raffin Web Design</footer>
+<a class="float" href="tel:+19012460385">📞 Call to Order</a>
+</body>
+</html>
