@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Summit Edge Lawn demo</title>
+<meta name="claude:search" content="A demo website for a lawn care company, set at a farmhouse with snowy mountains behind it. Scrolling the opening scene pushes a lawn mower across the overgrown yard row by row, leaving freshly cut stripes and flying clippings, and a draggable slider compares the yard before and after landscaping. It also has service cards with a price toggle, a quote calculator, a clickable service-area diagram and a contact form. Landscaping business landing page, small business website template.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f7ef,#0f1a13);--ink:light-dark(#13221a,#e6eee4);--muted:light-dark(#4a5b50,#a9b9ac);--card:light-dark(#ffffff,#172519);--line:light-dark(#dde5d3,#26392b);--green:light-dark(#2f6b34,#5aa35f);--deep:#183d22;--accent:#ff6b1a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,4.4vw,50px)}h3{font-size:24px}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}.wrap{max-width:1240px;margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;border:0;font:600 16px Barlow,sans-serif;cursor:pointer;text-decoration:none;background:var(--accent);color:#1b0d03}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.note{font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+ <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a97d6"/><stop offset=".45" stop-color="#8cc3ec"/><stop offset=".7" stop-color="#cfe6f4"/><stop offset="1" stop-color="#eef2e6"/></linearGradient>
+ <radialGradient id="sunGlow"><stop offset="0" stop-color="#fffbe6"/><stop offset=".3" stop-color="#fff4c8" stop-opacity=".7"/><stop offset="1" stop-color="#fff4c8" stop-opacity="0"/></radialGradient>
+ <filter id="soft" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="6"/></filter>
+ <linearGradient id="mtnFar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fa9c8"/><stop offset="1" stop-color="#c3d3e3"/></linearGradient>
+ <linearGradient id="mtnMid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5f7d9c"/><stop offset="1" stop-color="#8ea6bd"/></linearGradient>
+ <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e4eef6" stop-opacity="0"/><stop offset="1" stop-color="#e4eef6" stop-opacity=".7"/></linearGradient>
+ <linearGradient id="meadow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a9f57"/><stop offset="1" stop-color="#5d8a3c"/></linearGradient>
+ <linearGradient id="glass" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#c4def0"/><stop offset=".42" stop-color="#6f8fa6"/><stop offset="1" stop-color="#25323c"/></linearGradient>
+ <linearGradient id="wallG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e3e1da"/><stop offset="1" stop-color="#f7f6f2"/></linearGradient>
+ <linearGradient id="roofG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity=".14"/></linearGradient>
+ <linearGradient id="eaveG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2530" stop-opacity=".32"/><stop offset="1" stop-color="#1c2530" stop-opacity="0"/></linearGradient>
+ <linearGradient id="doorG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7d4c2b"/><stop offset="1" stop-color="#4b2b18"/></linearGradient>
+ <radialGradient id="box" cx=".62" cy=".3" r=".78"><stop offset="0" stop-color="#86b45a"/><stop offset=".5" stop-color="#447a36"/><stop offset="1" stop-color="#20421d"/></radialGradient>
+ <pattern id="leafy" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#fff" opacity=".13"/><circle cx="5" cy="5" r="1.4" fill="#000" opacity=".16"/></pattern>
+ <pattern id="mulch" width="12" height="8" patternUnits="userSpaceOnUse"><path d="M1,2h4M7,5h3M3,6h3M9,1h2" stroke="#74492b" stroke-width="1.4"/><path d="M5,3h2M0,7h2" stroke="#25170d" stroke-width="1.2"/></pattern>
+ <pattern id="shingle" width="26" height="16" patternUnits="userSpaceOnUse"><rect width="26" height="16" fill="#3b3f45"/><rect width="12" height="7.5" fill="#43484f"/><rect x="13" y="8" width="12" height="7.5" fill="#353940"/><path d="M0,7.75H26M0,15.75H26" stroke="#222529" stroke-width="1.3"/><path d="M6.5,0V7.5M19.5,0V7.5M0,8V16M13,8V16" stroke="#2a2d31" stroke-width=".9"/></pattern>
+ <pattern id="siding" width="40" height="9" patternUnits="userSpaceOnUse"><path d="M0,8.5H40" stroke="#000" stroke-opacity=".13" stroke-width="1.2"/><path d="M0,7H40" stroke="#fff" stroke-opacity=".35"/></pattern>
+ <pattern id="batten" width="14" height="10" patternUnits="userSpaceOnUse"><path d="M7,0V10" stroke="#000" stroke-opacity=".12" stroke-width="2.5"/><path d="M5.5,0V10" stroke="#fff" stroke-opacity=".5"/></pattern>
+ <pattern id="stone" width="36" height="18" patternUnits="userSpaceOnUse"><rect width="36" height="18" fill="#6c675f"/><rect x="1" y="1" width="15" height="7.5" rx="2.5" fill="#9a948a"/><rect x="17" y="1" width="18" height="7.5" rx="2.5" fill="#aaa397"/><rect x="1" y="9.5" width="9" height="7.5" rx="2.5" fill="#a39c90"/><rect x="11" y="9.5" width="16" height="7.5" rx="2.5" fill="#8e887e"/><rect x="28" y="9.5" width="7" height="7.5" rx="2.5" fill="#b0a99d"/></pattern>
+
+ <symbol id="win" viewBox="0 0 50 72" preserveAspectRatio="none">
+  <rect x="-2" y="66" width="54" height="6" fill="#000" opacity=".14"/>
+  <rect width="50" height="66" fill="#f7f6f2"/><rect width="50" height="4" fill="#d9d6cf"/>
+  <rect x="4.5" y="5" width="41" height="57" fill="#1d2023"/>
+  <rect x="7" y="7.5" width="36" height="52" fill="url(#glass)"/>
+  <rect x="7" y="7.5" width="7" height="52" fill="#efe9dc" opacity=".3"/>
+  <path d="M7,7.5H27L7,31Z" fill="#fff" opacity=".2"/><path d="M33,59.5L43,43V59.5Z" fill="#fff" opacity=".08"/>
+  <path d="M25,7.5V59.5M7,33.5H43" stroke="#1d2023" stroke-width="2.4"/>
+  <rect x="-3" y="62" width="56" height="5" fill="#fbfaf7"/>
+ </symbol>
+
+ <symbol id="house" viewBox="0 0 600 400" overflow="visible">
+  <rect x="150" y="28" width="30" height="80" fill="url(#stone)"/><rect x="150" y="28" width="10" height="80" fill="#000" opacity=".25"/><rect x="146" y="23" width="38" height="8" fill="#4b4f55"/>
+  <path d="M60,170L110,78L160,150V388L60,372Z" fill="#dcd9d1"/><path d="M60,170L110,78L160,150V388L60,372Z" fill="url(#siding)"/>
+  <use href="#win" width="50" height="72" transform="matrix(.8,-.072,0,1,84,210)"/>
+  <use href="#win" width="50" height="62" transform="matrix(.8,.04,0,1,84,302)"/>
+  <path d="M60,170L110,78L160,150V388L60,372Z" fill="#22324a" opacity=".33"/>
+  <path d="M60,362L160,376V396L60,380Z" fill="url(#stone)"/><path d="M60,362L160,376V396L60,380Z" fill="#1c2530" opacity=".35"/>
+  <rect x="160" y="150" width="310" height="238" fill="url(#wallG)"/><rect x="160" y="150" width="310" height="238" fill="url(#siding)"/>
+  <use href="#win" x="184" y="180" width="48" height="70"/><use href="#win" x="254" y="180" width="48" height="70"/><use href="#win" x="338" y="180" width="48" height="70"/><use href="#win" x="408" y="180" width="48" height="70"/>
+  <path d="M110,70H420L480,158H150Z" fill="url(#shingle)"/><path d="M110,70H420L480,158H150Z" fill="url(#roofG)"/>
+  <path d="M106,70H424" stroke="#25282c" stroke-width="5"/>
+  <path d="M106,66L148,160" stroke="#f4f3ef" stroke-width="6"/><path d="M54,176L110,68" stroke="#b9b6ae" stroke-width="6"/>
+  <rect x="146" y="156" width="338" height="9" fill="#f4f3ef"/><rect x="146" y="163" width="338" height="3" fill="#b8b5ae"/>
+  <rect x="160" y="166" width="72" height="14" fill="url(#eaveG)"/><rect x="408" y="166" width="62" height="14" fill="url(#eaveG)"/>
+  <path d="M232,168L320,84L408,168Z" fill="#efeee9"/><path d="M232,168L320,84L408,168Z" fill="url(#batten)"/>
+  <use href="#win" x="298" y="104" width="44" height="58"/>
+  <path d="M222,176L320,78L418,176" fill="none" stroke="#34383d" stroke-width="11"/>
+  <path d="M229,177L320,88L411,177" fill="none" stroke="#f4f3ef" stroke-width="5"/>
+  <rect x="196" y="292" width="248" height="88" fill="#2b3440" opacity=".14"/>
+  <use href="#win" x="212" y="310" width="56" height="60"/><use href="#win" x="372" y="310" width="56" height="60"/>
+  <rect x="294" y="298" width="52" height="82" fill="#f7f6f2"/><rect x="299" y="303" width="42" height="77" fill="url(#doorG)"/>
+  <rect x="305" y="309" width="30" height="26" fill="url(#glass)"/><path d="M320,309V335M305,322H335" stroke="#3a2416" stroke-width="1.5"/>
+  <rect x="305" y="341" width="12" height="32" fill="none" stroke="#3a2214" stroke-width="1.5"/><rect x="323" y="341" width="12" height="32" fill="none" stroke="#3a2214" stroke-width="1.5"/>
+  <circle cx="336" cy="345" r="1.9" fill="#d8b45a"/>
+  <circle cx="353.5" cy="325" r="10" fill="#ffd27a" opacity=".22"/><rect x="350" y="318" width="7" height="13" rx="1.5" fill="#1d1f22"/><rect x="351.5" y="320" width="4" height="8" fill="#ffe3a6"/>
+  <path d="M196,266H444L456,294H184Z" fill="url(#shingle)"/><path d="M196,266H444L456,294H184Z" fill="url(#roofG)"/>
+  <rect x="182" y="292" width="276" height="7" fill="#f4f3ef"/><rect x="190" y="299" width="260" height="9" fill="#000" opacity=".2"/>
+  <path d="M206,334H272M372,334H438" stroke="#f5f4f0" stroke-width="4"/><path d="M206,365H272M372,365H438" stroke="#f5f4f0" stroke-width="3"/>
+  <path d="M210,336V364M218,336V364M226,336V364M234,336V364M242,336V364M250,336V364M258,336V364M266,336V364M378,336V364M386,336V364M394,336V364M402,336V364M410,336V364M418,336V364M426,336V364M434,336V364" stroke="#f5f4f0" stroke-width="2.2"/>
+  <g fill="#f8f7f3"><rect x="194" y="299" width="11" height="76"/><rect x="272" y="299" width="11" height="76"/><rect x="361" y="299" width="11" height="76"/><rect x="438" y="299" width="11" height="76"/></g>
+  <g fill="#cfccc4"><rect x="194" y="299" width="3.5" height="76"/><rect x="272" y="299" width="3.5" height="76"/><rect x="361" y="299" width="3.5" height="76"/><rect x="438" y="299" width="3.5" height="76"/></g>
+  <rect x="160" y="384" width="310" height="14" fill="url(#stone)"/>
+  <rect x="186" y="374" width="268" height="10" fill="#8f8b84"/><rect x="186" y="382" width="268" height="4" fill="#67645e"/>
+  <rect x="290" y="384" width="60" height="7" fill="#c3bdb2"/><rect x="286" y="391" width="68" height="8" fill="#b3ada2"/><rect x="286" y="390" width="68" height="1.6" fill="#857f75"/>
+  <rect x="157" y="150" width="8" height="234" fill="#f8f7f3"/><rect x="465" y="162" width="8" height="222" fill="#f8f7f3"/>
+  <rect x="474" y="163" width="5" height="225" fill="#d9d8d3"/><rect x="474" y="163" width="2" height="225" fill="#b5b4ae"/>
+ </symbol>
+
+ <symbol id="treeA" viewBox="0 0 300 320" overflow="visible"></symbol>
+ <symbol id="pineA" viewBox="0 0 120 300" overflow="visible"></symbol>
+
+ <symbol id="mountains" viewBox="0 0 1600 500" overflow="visible">
+  <path d="M0,300L70,262L120,276L190,214L240,236L300,170L330,184L380,126L420,150L470,196L520,224L580,190L640,150L700,176L760,222L820,206L880,150L940,104L990,138L1040,178L1100,214L1160,188L1230,140L1280,160L1340,208L1400,232L1460,196L1530,170L1600,192V500H0Z" fill="url(#mtnFar)"/>
+  <g fill="#3f5a7c" opacity=".2"><path d="M380,126L330,184L300,320H380Z"/><path d="M940,104L880,150L840,320H940Z"/><path d="M1230,140L1160,188L1130,320H1230Z"/><path d="M640,150L580,190L560,320H640Z"/></g>
+  <g fill="#fbfdff"><path d="M380,126L418,149L410,153L402,149L395,160L386,154L380,164Z"/><path d="M940,104L986,135L975,138L966,133L958,146L950,140L940,152Z"/><path d="M1230,140L1270,156L1262,158L1254,154L1246,164L1238,158L1230,168Z"/><path d="M640,150L670,163L662,166L654,163L647,172L640,168Z"/></g>
+  <g fill="#cfd9e8"><path d="M380,126L380,164L372,158L365,166L358,156L347,165Z"/><path d="M940,104L940,152L931,146L922,156L914,146L900,135Z"/><path d="M1230,140L1230,168L1222,162L1214,170L1206,160L1200,161Z"/><path d="M640,150L640,168L633,163L626,170L618,166Z"/></g>
+  <rect y="200" width="1600" height="140" fill="url(#haze)"/>
+  <path d="M0,360L90,318L160,334L240,280L300,300L360,262L430,300L500,286L560,250L620,282L700,318L780,290L850,256L920,284L1000,320L1080,288L1150,252L1210,276L1290,312L1360,288L1430,258L1500,286L1600,270V500H0Z" fill="url(#mtnMid)"/>
+  <g fill="#2c4462" opacity=".22"><path d="M240,280L160,334L150,420H240Z"/><path d="M560,250L500,286L480,420H560Z"/><path d="M850,256L780,290L770,420H850Z"/><path d="M1150,252L1080,288L1070,420H1150Z"/><path d="M1430,258L1360,288L1350,420H1430Z"/></g>
+  <rect y="290" width="1600" height="110" fill="url(#haze)"/>
+  <g id="forestG"></g>
+ </symbol>
+
+ <symbol id="baScene" viewBox="0 0 1200 700">
+  <rect width="1200" height="700" fill="url(#sky)"/>
+  <circle cx="1010" cy="110" r="120" fill="url(#sunGlow)"/><circle cx="1010" cy="110" r="38" fill="#fff8dc"/>
+  <g filter="url(#soft)" fill="#fff" opacity=".8"><ellipse cx="240" cy="110" rx="100" ry="18"/><ellipse cx="290" cy="98" rx="55" ry="20"/><ellipse cx="760" cy="70" rx="90" ry="14"/></g>
+  <use href="#mountains" x="-200" y="70" width="1600" height="500"/>
+  <use href="#treeA" x="105" y="232" width="280" height="300"/>
+  <use href="#pineA" x="925" y="262" width="110" height="290"/><use href="#pineA" x="1010" y="300" width="80" height="250"/>
+  <g id="hedgeB"></g>
+  <use href="#house" x="300" y="170" width="600" height="400"/>
+ </symbol>
+</defs>
+</svg>
+
+<style>
+.ribbon{background:var(--deep);color:#e9f3e6;font-size:14px;text-align:center;padding:8px 16px}
+.ribbon a{color:#ffb487}
+nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);background:color-mix(in srgb,var(--bg) 90%,transparent);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font:700 24px "Barlow Condensed",sans-serif;color:inherit;text-decoration:none;margin-right:auto}
+nav .links{display:flex;gap:22px}nav .links a{color:inherit;text-decoration:none;font-weight:500}nav .links a:hover{color:var(--green)}
+@media(max-width:760px){nav .links{display:none}}
+</style>
+<div class="ribbon">Demo website by Raffin Web Design. The business, prices and phone numbers are samples. <a href="#made-by">Want one for your business?</a></div>
+<nav>
+ <a class="logo" href="#top"><svg width="34" height="28" viewBox="0 0 34 28" aria-hidden="true"><path d="M1,24L12,6L18,15L22,9L33,24Z" fill="#2f6b34"/><path d="M12,6L15,11L12,10L9,11Z" fill="#fff"/><path d="M0,24H34V28H0Z" fill="#ff6b1a"/></svg>Summit Edge Lawn Co.</a>
+ <div class="links"><a href="#makeover">Before &amp; after</a><a href="#services">Services</a><a href="#quote">Quote</a><a href="#area">Service area</a></div>
+ <a class="btn" href="#quote">Get a free quote</a>
+</nav>
+
+<style>
+#heroScroll{height:340vh;position:relative}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;background:#4a97d6}
+#scene{position:absolute;inset:0;width:100%;height:100%}
+#lawnCv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.copy{position:absolute;left:max(4vw,16px);top:calc(var(--navh,68px) + clamp(10px,3vh,40px));max-width:520px;color:#10261a;z-index:2;background:rgba(255,255,255,.86);border-radius:20px;padding:clamp(16px,2.4vw,26px);box-shadow:0 10px 30px #0b2a1522}
+.copy h1{font-size:clamp(34px,4.8vw,58px);color:#10261a}
+.copy p{font-size:17px;margin:12px 0 18px;max-width:44ch}
+.copy .row{display:flex;flex-wrap:wrap;gap:10px}
+.copy .ghost{color:#10261a}
+.meter{position:absolute;right:max(4vw,16px);top:calc(var(--navh,68px) + clamp(10px,3vh,40px));z-index:2;background:rgba(255,255,255,.9);color:#10261a;border-radius:16px;padding:12px 16px;width:min(230px,40vw);box-shadow:0 8px 24px #0b2a1522}
+.meter b{font:700 30px "Barlow Condensed",sans-serif}
+.meter .bar{height:8px;background:#dfe9d8;border-radius:9px;margin-top:6px;overflow:hidden}.meter .bar i{display:block;height:100%;width:0;background:var(--accent)}
+.hint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:2;background:#10261acc;color:#fff;padding:8px 16px;border-radius:999px;font-weight:600;font-size:15px;transition:opacity .3s;white-space:nowrap}
+@media(max-width:640px){.meter{top:auto;bottom:64px;right:16px;padding:8px 12px}.meter b{font-size:22px}.copy{right:16px;padding:14px 16px}.copy h1{font-size:30px}.copy p{font-size:15px;margin:8px 0 12px}.copy .ghost{display:none}.logo{font-size:20px}nav .btn{min-height:40px;padding:0 14px;font-size:14px;white-space:nowrap}}
+</style>
+<section id="heroScroll">
+ <div class="stage" id="top">
+  <svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A white farmhouse with a front porch and snowy mountains behind it. As you scroll, a lawn mower cuts the overgrown front lawn row by row.">
+   <rect width="1600" height="900" fill="url(#sky)"/>
+   <circle cx="1330" cy="150" r="190" fill="url(#sunGlow)"/><circle cx="1330" cy="150" r="52" fill="#fff8dc"/>
+   <g filter="url(#soft)" fill="#fff" opacity=".85"><ellipse cx="300" cy="118" rx="120" ry="22"/><ellipse cx="360" cy="102" rx="64" ry="24"/><ellipse cx="250" cy="108" rx="54" ry="18"/><ellipse cx="900" cy="80" rx="110" ry="16"/><ellipse cx="960" cy="70" rx="50" ry="16"/></g>
+   <use href="#mountains" x="0" y="150" width="1600" height="500"/>
+   <use href="#treeA" x="300" y="300" width="300" height="320"/>
+   <use href="#pineA" x="1055" y="330" width="115" height="300"/><use href="#pineA" x="1140" y="385" width="82" height="245"/>
+   <g id="hedgeH"></g>
+   <rect y="624" width="1600" height="276" fill="#4c7426"/>
+   <use href="#house" x="500" y="238" width="600" height="400"/>
+   <g id="bedsH"></g>
+  </svg>
+  <canvas id="lawnCv" aria-hidden="true"></canvas>
+  <div class="copy">
+   <h1>Mountain-view lawns, cut clean every week</h1>
+   <p>Mowing, edging and full yard makeovers for homes across the valley. Scroll to watch this yard get mowed.</p>
+   <div class="row"><a class="btn" href="#quote">Get a free quote</a><a class="btn ghost" href="#makeover">See a makeover</a></div>
+  </div>
+  <div class="meter" aria-live="polite"><span class="note" style="color:#3c5a45">Lawn mowed</span><br><b id="pct">0%</b><div class="bar"><i id="barFill"></i></div></div>
+  <div class="hint" id="hint">Scroll down to mow ↓</div>
+ </div>
+</section>
+
+<style>
+.ba{position:relative;border-radius:22px;overflow:hidden;box-shadow:0 18px 50px #0b2a1530;margin-top:28px;touch-action:pan-y;user-select:none;aspect-ratio:12/7;background:#8cc3ec}
+.ba .side{position:absolute;inset:0}
+.ba svg,.ba canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ba .before{clip-path:inset(0 calc(100% - var(--x,50%)) 0 0)}
+.ba .handle{position:absolute;top:0;bottom:0;left:var(--x,50%);width:4px;margin-left:-2px;background:#fff;box-shadow:0 0 10px #0005;pointer-events:none}
+.ba .knob{position:absolute;top:50%;left:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:#fff;display:grid;place-items:center;font:700 20px Barlow;color:#183d22;box-shadow:0 4px 14px #0004}
+.tag{position:absolute;top:14px;padding:6px 14px;border-radius:999px;font-weight:600;font-size:15px;pointer-events:none}
+.tag.b{left:14px;background:#5b3a24;color:#fff}.tag.a{right:14px;background:#183d22;color:#fff}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.batools{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+.batools button{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Barlow;cursor:pointer}
+.lead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:end}
+.lead p{margin:0;color:var(--muted);font-size:17px}
+.chk{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:22px}
+.chk div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.chk b{display:block;font:700 22px "Barlow Condensed";color:var(--green)}
+@media(max-width:700px){.lead{grid-template-columns:1fr}}
+</style>
+<section class="band" id="makeover"><div class="wrap">
+ <div class="lead"><h2>Drag to see one yard, before and after</h2><p>Same house, same lawn, one weekend. Slide the handle to compare the overgrown yard with the finished makeover.</p></div>
+ <div class="ba" id="ba" style="--x:50%">
+  <div class="side">
+   <svg viewBox="0 0 1200 700" aria-label="After: freshly striped lawn, edged walkway, mulch beds with flowers and trimmed shrubs."><use href="#baScene"/><g id="bedsA"></g></svg>
+   <canvas id="cvA"></canvas>
+   <svg viewBox="0 0 1200 700" aria-hidden="true"><g id="lightsA"></g></svg>
+  </div>
+  <div class="side before">
+   <svg viewBox="0 0 1200 700" aria-label="Before: overgrown weedy lawn, cracked walkway, shaggy shrubs and fallen leaves."><use href="#baScene"/><g id="shagB"></g></svg>
+   <canvas id="cvB"></canvas>
+  </div>
+  <div class="handle"><div class="knob" aria-hidden="true">⇆</div></div>
+  <span class="tag b">Before</span><span class="tag a">After</span>
+  <input type="range" id="baRange" min="0" max="100" value="50" aria-label="Compare before and after">
+ </div>
+ <div class="batools"><button type="button" data-x="100">Show before</button><button type="button" data-x="50">Half and half</button><button type="button" data-x="0">Show after</button><span class="note">Illustration of a typical one-weekend makeover.</span></div>
+ <div class="chk">
+  <div><b>Mowed &amp; striped</b>Cut to the right height for the season, with clean stripes.</div>
+  <div><b>Edges defined</b>Walkways, beds and driveways edged sharp.</div>
+  <div><b>Beds refreshed</b>New mulch, seasonal flowers and clean borders.</div>
+  <div><b>Shrubs shaped</b>Overgrowth cut back off windows and siding.</div>
+ </div>
+</div></section>
+
+<style>
+#services{background:var(--deep);color:#eef5ec}
+#services .note{color:#b9cdbb}
+.seg{display:inline-flex;background:#0e2815;border-radius:999px;padding:4px;margin-top:18px}
+.seg button{min-height:42px;padding:0 18px;border-radius:999px;border:0;background:transparent;color:#d7e6d6;font:600 15px Barlow;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--accent);color:#1b0d03}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:26px}
+.card{background:#21502c;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:8px;transition:transform .2s}
+.card:hover{transform:translateY(-4px)}
+.card svg{width:44px;height:44px}
+.card .price{margin-top:auto;font:700 30px "Barlow Condensed";color:#ffb487}
+.card .price small{font:500 14px Barlow;color:#c9dcc9}
+.card p{margin:0;color:#d4e3d3}
+</style>
+<section class="band" id="services"><div class="wrap">
+ <h2>Everything your yard needs, on one schedule</h2>
+ <div class="seg" role="group" aria-label="Visit frequency"><button type="button" id="fWeek" aria-pressed="true">Weekly visits</button><button type="button" id="fBi" aria-pressed="false">Every two weeks</button></div>
+ <div class="cards" id="cards"></div>
+ <p class="note" style="margin-top:14px">Sample prices for a typical quarter-acre yard.</p>
+</div></section>
+
+<style>
+.qgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;margin-top:26px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,28px)}
+label{font-weight:600;display:block;margin-bottom:6px}
+input[type=range]{width:100%;accent-color:var(--accent);height:30px}
+select,input[type=text],input[type=tel],textarea{width:100%;font:16px Barlow;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:46px}
+.field{margin-bottom:18px}
+.adds{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.adds label{display:flex;gap:10px;align-items:center;font-weight:500;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:46px;margin:0;cursor:pointer}
+.adds input{width:20px;height:20px;accent-color:var(--green)}
+.total{background:var(--green);color:#fff;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:6px}
+.total .big{font:700 clamp(48px,6vw,64px) "Barlow Condensed";line-height:1}
+.total .line{display:flex;justify-content:space-between;border-top:1px solid #ffffff33;padding-top:8px;font-size:15px}
+.total .btn{margin-top:12px}
+.ok{display:none;margin-top:10px;background:#ffffff22;border-radius:12px;padding:10px 12px;font-size:15px}
+@media(max-width:800px){.qgrid{grid-template-columns:1fr}}
+</style>
+<section class="band" id="quote"><div class="wrap">
+ <h2>Price your lawn in ten seconds</h2>
+ <div class="qgrid">
+  <div class="panel">
+   <div class="field"><label for="size">Lawn size: <span id="sizeOut">6,000</span> sq ft</label><input type="range" id="size" min="1000" max="20000" step="500" value="6000"></div>
+   <div class="field"><label for="freq">How often?</label><select id="freq"><option value="w">Weekly</option><option value="b">Every two weeks</option><option value="m">Monthly</option></select></div>
+   <div class="field"><label>Add-ons</label><div class="adds" id="adds"></div></div>
+  </div>
+  <div class="total">
+   <span>Estimated per visit</span><span class="big" id="perVisit">$45</span>
+   <div class="line"><span>Estimated per month</span><b id="perMonth">$195</b></div>
+   <div class="line"><span>One-time add-ons</span><b id="oneTime">$0</b></div>
+   <button class="btn" type="button" id="reqBtn">Request this quote</button>
+   <div class="ok" id="reqOk">Demo only: on a live site, this quote goes straight to the owner's phone.</div>
+   <span class="note" style="color:#d9ecd9">Sample pricing.</span>
+  </div>
+ </div>
+</div></section>
+
+<style>
+.agrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:28px;align-items:center;margin-top:24px}
+#areaSvg{width:100%;max-width:560px;display:block;margin-inline:auto}
+#areaSvg .town{cursor:pointer}
+.info h3{font-size:34px;color:var(--green)}
+.info dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:14px 0 0}
+.info dt{color:var(--muted)}.info dd{margin:0;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Barlow;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--green);color:#fff;border-color:transparent}
+@media(max-width:800px){.agrid{grid-template-columns:1fr}}
+</style>
+<section class="band" id="area"><div class="wrap">
+ <h2>Tap your town to see your mow day</h2>
+ <div class="agrid">
+  <svg id="areaSvg" viewBox="0 0 600 600" role="img" aria-label="Service area diagram: rings show drive time from our shop, with towns placed around it."></svg>
+  <div class="info panel" aria-live="polite">
+   <h3 id="tName">Pine Hollow</h3>
+   <dl><dt>Drive from our shop</dt><dd id="tTime"></dd><dt>Mow days</dt><dd id="tDays"></dd><dt>Next opening</dt><dd id="tNext"></dd></dl>
+   <div class="chips" id="chips"></div>
+   <p class="note" style="margin-top:14px">Sample towns and schedules.</p>
+  </div>
+ </div>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-top:26px}
+.step{position:relative;padding-top:56px}
+.step::before{content:"";position:absolute;top:22px;left:0;right:-18px;height:4px;background:var(--line)}
+.step:last-child::before{right:0}
+.dot{position:absolute;top:8px;left:0;width:32px;height:32px;border-radius:50%;background:var(--accent);border:5px solid var(--bg);box-shadow:0 0 0 2px var(--accent)}
+.step h3{margin-bottom:6px}.step p{margin:0;color:var(--muted)}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+ <h2>From first call to first cut in a week</h2>
+ <div class="steps">
+  <div class="step"><span class="dot"></span><h3>Free yard walk-through</h3><p>We measure the lawn and note problem spots, no charge.</p></div>
+  <div class="step"><span class="dot"></span><h3>Plan and fixed price</h3><p>You get a simple plan and one price per visit by text.</p></div>
+  <div class="step"><span class="dot"></span><h3>First cut and cleanup</h3><p>Mow, edge, blow off every surface, haul away clippings.</p></div>
+  <div class="step"><span class="dot"></span><h3>Same crew, same day</h3><p>A reminder text the day before and a photo when we finish.</p></div>
+ </div>
+</div></section>
+
+<style>
+#contact{background:var(--green);color:#fff}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:22px}
+.hours{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-size:17px}
+#contact .panel{background:#ffffff;color:#13221a;border:0}
+#contact .panel input,#contact .panel textarea{background:#f5f7ef;color:#13221a;border-color:#dde5d3}
+@media(max-width:800px){.cgrid{grid-template-columns:1fr}}
+</style>
+<section class="band" id="contact"><div class="wrap">
+ <h2>Book your free walk-through</h2>
+ <div class="cgrid">
+  <div>
+   <p style="font-size:18px;margin-top:0">Call or text <b>(555) 214-0187</b><br>summitedgelawn@example.com<br>Serving the Pine Valley area</p>
+   <div class="hours"><span>Mon to Fri</span><b>7:00 am to 6:00 pm</b><span>Saturday</span><b>8:00 am to 2:00 pm</b><span>Sunday</span><b>Closed</b></div>
+   <p class="note" style="color:#d9ecd9">Sample contact details.</p>
+  </div>
+  <form class="panel" id="cform">
+   <div class="field"><label for="cn">Name</label><input type="text" id="cn" required autocomplete="name"></div>
+   <div class="field"><label for="cp">Phone</label><input type="tel" id="cp" required autocomplete="tel"></div>
+   <div class="field"><label for="ca">Street address</label><input type="text" id="ca" autocomplete="street-address"></div>
+   <div class="field"><label for="cmsg">What does your yard need?</label><textarea id="cmsg" rows="3"></textarea></div>
+   <button class="btn" type="submit">Request a walk-through</button>
+   <p id="cok" class="note" style="display:none;color:#2f6b34;font-size:15px">Demo only: on a live site, this request goes to the owner by text and email.</p>
+  </form>
+ </div>
+</div></section>
+
+<style>
+#made-by{background:#0d1d12;color:#e6efe4}
+.mb{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:24px;align-items:center}
+.mb h2{color:#fff}.mb p{color:#bcd0bf;font-size:17px}
+.mb ul{margin:0;padding-left:20px;color:#d7e6d6}
+.mb li{margin-bottom:4px}
+footer{background:#0d1d12;color:#8fa694;text-align:center;font-size:14px;padding:18px 16px 28px;border-top:1px solid #1f3426}
+@media(max-width:800px){.mb{grid-template-columns:1fr}}
+</style>
+<section class="band" id="made-by"><div class="wrap mb">
+ <div>
+  <h2>Want a site like this for your business?</h2>
+  <p>This is a demo made by Raffin Web Design. I'll build one that fits your business, with your colors, services and an interactive map or diagram, for a flat $150. It's $75 to start and $75 once your site is live.</p>
+  <p>I also make advertisements for your company or business, such as social media posts, flyers and promo graphics, so your new site and your ads match.</p>
+  <p><b style="color:#fff">raffinwebdesign@gmail.com</b> · <b style="color:#fff">(440) 429-9193</b></p>
+ </div>
+ <ul>
+  <li>Works on phones and computers</li>
+  <li>Your phone, address, hours and social links</li>
+  <li>Your services and prices, laid out clearly</li>
+  <li>A shareable link for Google, Instagram and business cards</li>
+  <li>Ads and promo graphics for your business</li>
+ </ul>
+</div></section>
+<footer>Summit Edge Lawn Co. is a sample business. Demo website by Raffin Web Design, Tampa, FL.</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const dpr=Math.min(2,window.devicePixelRatio||1);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const R=seed=>{let a=seed;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
+const f1=n=>n.toFixed(1);
+
+/* ---------- scenery ---------- */
+function tree(seed){const r=R(seed);
+ let s='<path d="M138,320C141,262 137,214 131,172L118,128L128,124L142,166L168,126L177,131L153,184C155,232 160,282 164,320Z" fill="#4e3a2a"/><path d="M152,320C153,262 152,222 150,184L156,178C160,230 162,282 164,320Z" fill="#6f5139"/>';
+ const cs=[];for(let i=0;i<80;i++){const a=r()*Math.PI*2,d=Math.sqrt(r());cs.push({x:150+Math.cos(a)*d*115,y:122+Math.sin(a)*d*92,q:20+r()*26})}
+ cs.sort((p,q)=>p.y-q.y);
+ s+=cs.map(c=>`<circle cx="${f1(c.x-7)}" cy="${f1(c.y+9)}" r="${f1(c.q)}" fill="#223f1c"/>`).join('');
+ s+=cs.map(c=>`<circle cx="${f1(c.x)}" cy="${f1(c.y)}" r="${f1(c.q*.9)}" fill="${['#33592a','#3b6630','#437136'][Math.floor(r()*3)]}"/>`).join('');
+ s+=cs.filter(c=>c.x>125&&c.y<170).map(c=>`<circle cx="${f1(c.x+6)}" cy="${f1(c.y-7)}" r="${f1(c.q*.5)}" fill="${r()<.5?'#5b8b41':'#6e9c4b'}"/>`).join('');
+ return s+'<rect width="300" height="320" fill="url(#leafy)" opacity="0"/>'}
+function pine(seed){const r=R(seed);let s='<rect x="55" y="250" width="10" height="50" fill="#4a3526"/>';
+ for(let i=9;i>=0;i--){const y=16+i*25,hw=10+i*5.3+r()*4;
+  s+=`<path d="M60,${y-20}L${f1(60-hw*.55)},${y+4}L${f1(60-hw*.38)},${y+2}L${f1(60-hw)},${y+24}L60,${y+18}Z" fill="#1c3f2a"/><path d="M60,${y-20}L${f1(60+hw*.55)},${y+4}L${f1(60+hw*.38)},${y+2}L${f1(60+hw)},${y+24}L60,${y+18}Z" fill="#2b5a3a"/>`}
+ return s}
+function hedge(x0,x1,yb,h,seed){const r=R(seed);let a='',b='';
+ for(let x=x0;x<x1;x+=12+r()*10){const q=h*(.42+r()*.3);a+=`<circle cx="${f1(x)}" cy="${f1(yb-q*.8)}" r="${f1(q)}"/>`;b+=`<circle cx="${f1(x+q*.3)}" cy="${f1(yb-q*1.1)}" r="${f1(q*.55)}"/>`}
+ return `<rect x="${x0-10}" y="${yb-h*.7}" width="${x1-x0+20}" height="${h*.7+6}" fill="#22421d"/><g fill="#2d5326">${a}</g><g fill="#43703a">${b}</g>`}
+function forest(){const r=R(7),fy=x=>372+12*Math.sin(x/130)+8*Math.sin(x/53+1);let d='M0,500';
+ for(let x=0;x<=1600;x+=20)d+=`L${x},${f1(fy(x)+10)}`;d+='L1600,500Z';
+ const cols=['#21443a','#28503f','#305946'],g=['','',''];
+ for(let x=-5;x<1610;x+=6+r()*5){const h=12+r()*17,w=h*.4,y=fy(x)+12+r()*8;g[Math.floor(r()*3)]+=`M${f1(x)},${f1(y-h)}L${f1(x+w)},${f1(y)}H${f1(x-w)}Z`}
+ return `<path d="${d}" fill="#2c5542"/>`+g.map((p,i)=>`<path d="${p}" fill="${cols[i]}"/>`).join('')+'<path d="M0,500V438C300,420 600,436 800,428C1000,420 1300,438 1600,426V500Z" fill="url(#meadow)"/>'}
+function bedPts(x0,x1,yt,dep){const p=[[x0,yt],[x1,yt]];for(let k=0;k<=18;k++){const a=k/18*Math.PI;p.push([(x0+x1)/2+(x1-x0)/2*Math.cos(a),yt+dep*Math.sin(a)])}return p}
+const ptsD=p=>'M'+p.map(q=>f1(q[0])+','+f1(q[1])).join('L')+'Z';
+function beds(list,seed){const r=R(seed);let s='';
+ for(const [x0,x1,yt,dep] of list){const p=bedPts(x0,x1,yt,dep);
+  s+=`<path d="${ptsD(p)}" fill="#3e2617"/><path d="${ptsD(p)}" fill="url(#mulch)"/><path d="${ptsD(p.slice(2))}" fill="none" stroke="#1f140c" stroke-width="1.6"/>`;
+  const n=Math.max(2,Math.round((x1-x0)/(dep*1.55)));
+  for(let k=0;k<n;k++){const cx=x0+(k+.5)*(x1-x0)/n,q=dep*(.6+r()*.12),cy=yt+dep*.2-q*.25;
+   s+=`<ellipse cx="${f1(cx-q*.2)}" cy="${f1(cy+q*.75)}" rx="${f1(q*1.05)}" ry="${f1(q*.28)}" fill="#120b06" opacity=".45"/><circle cx="${f1(cx)}" cy="${f1(cy)}" r="${f1(q)}" fill="url(#box)"/><circle cx="${f1(cx)}" cy="${f1(cy)}" r="${f1(q)}" fill="url(#leafy)"/>`}
+  const fc=['#f6f2ea','#e2557f','#a26fd3','#ffd23d','#f6f2ea'];
+  for(let k=0;k<n*7;k++){const a=.25+r()*2.65,x=(x0+x1)/2+(x1-x0)/2*.82*Math.cos(a),y=yt+dep*.8*Math.sin(a);
+   s+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(dep*(.06+r()*.04))}" fill="${fc[Math.floor(r()*fc.length)]}"/>`}}
+ return s}
+function shaggy(list,seed){const r=R(seed);let s='';
+ for(const [x0,x1,yb,h] of list){const items=[];
+  for(let k=0;k<(x1-x0)/5;k++)items.push({x:x0+r()*(x1-x0),y:yb-r()*h*.85,q:h*(.14+r()*.22),c:['#33471f','#45592a','#566b30','#6f6a37','#7b6338'][Math.floor(r()*5)]});
+  items.sort((a,b)=>a.y-b.y);
+  s+=items.map(i=>`<circle cx="${f1(i.x)}" cy="${f1(i.y)}" r="${f1(i.q)}" fill="${i.c}"/>`).join('');
+  let st='';for(let k=0;k<(x1-x0)/14;k++){const x=x0+r()*(x1-x0),y=yb-h*.6;st+=`M${f1(x)},${f1(y)}l${f1((r()-.5)*24)},${f1(-h*(.4+r()*.5))}`}
+  s+=`<path d="${st}" stroke="#4f3d28" stroke-width="2" fill="none"/>`}
+ return s}
+
+$('treeA').innerHTML=tree(3);$('pineA').innerHTML=pine(5);$('forestG').innerHTML=forest();
+$('hedgeH').innerHTML=hedge(0,560,630,30,9)+hedge(1045,1600,630,30,12);
+$('hedgeB').innerHTML=hedge(0,330,560,26,4)+hedge(985,1200,560,26,8);
+
+/* ---------- grass engine ---------- */
+const PAL={
+ tall:['#3a5a1c','#466a21','#527626','#5e822c','#6a8c31','#78983a','#86a243','#42652a','#56792f','#97a64d'],
+ cutL:['#8cc25a','#9acb63','#a6d36f','#7fb54c','#b1d97a','#91c05a'],
+ cutD:['#4c8227','#57902d','#3f7321','#629a35','#467a24','#6aa13b'],
+ weed:['#6d7c31','#7b8939','#899443','#5c702e','#98974e','#a89a57','#b6a263','#53672a','#c4ad70','#8b8b44']};
+function inPoly(x,y,p){let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const xi=p[i][0],yi=p[i][1],xj=p[j][0],yj=p[j][1];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c}
+const lsc=(L,y)=>.16+.84*Math.max(0,y-L.top)/(L.bot-L.top);
+function clipOut(c,L,y0,y1){c.beginPath();c.rect(-20,y0,L.w+40,y1-y0);for(const p of L.ex){c.moveTo(p[0][0],p[0][1]);for(const q of p)c.lineTo(q[0],q[1]);c.closePath()}c.clip('evenodd')}
+function base(c,L,i,mode,r){const y0=L.rows[i],y1=L.rows[i+1];c.save();clipOut(c,L,y0,y1+.6);
+ const g=c.createLinearGradient(0,y0,0,y1);
+ if(mode==='cut'){const d=i%2===0;g.addColorStop(0,d?'#33621b':'#5f9534');g.addColorStop(1,d?'#3d6e20':'#6ea33e')}
+ else if(mode==='tall'){g.addColorStop(0,'#2a4318');g.addColorStop(1,'#344f1c')}
+ else{g.addColorStop(0,'#5c682b');g.addColorStop(1,'#6b7431')}
+ c.fillStyle=g;c.fillRect(-20,y0,L.w+40,y1-y0+.6);
+ const sm=lsc(L,(y0+y1)/2),n=Math.min(7000,L.w*(y1-y0)/(10*sm*sm)),sp=[new Path2D(),new Path2D(),new Path2D()];
+ for(let k=0;k<n;k++){const x=r()*L.w,y=y0+r()*(y1-y0),s=lsc(L,y)*1.7;sp[k%3].rect(x,y,s,s*.7)}
+ const sc=mode==='cut'?['rgba(30,60,15,.35)','rgba(170,220,110,.3)','rgba(60,100,30,.3)']:mode==='tall'?['rgba(10,25,5,.4)','rgba(110,140,50,.3)','rgba(60,90,30,.35)']:['rgba(120,100,50,.45)','rgba(40,55,20,.4)','rgba(170,160,90,.35)'];
+ sp.forEach((p,j)=>{c.fillStyle=sc[j];c.fill(p)});
+ if(mode==='weed'){const m=Math.round(L.w/(70*sm));
+  for(let k=0;k<m;k++){const x=r()*L.w,y=y0+r()*(y1-y0),s=lsc(L,y);c.fillStyle=r()<.5?'rgba(150,125,70,.55)':'rgba(120,98,55,.5)';c.beginPath();c.ellipse(x,y,(20+r()*40)*s,(4+r()*6)*s,0,0,7);c.fill()}
+  for(let k=0;k<m*6;k++){const x=r()*L.w,y=y0+r()*(y1-y0),s=lsc(L,y);c.fillStyle=['#c8752a','#a8521e','#d99a35','#8a4a1f'][Math.floor(r()*4)];c.beginPath();c.ellipse(x,y,5*s,2.4*s,r()*3,0,7);c.fill()}}
+ c.restore()}
+function walk(c,L,mode){const p=L.walk,a=p[0],b=p[1],cc=p[2],d=p[3],lp=(u,v,t)=>u+(v-u)*t;c.save();
+ c.beginPath();p.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.closePath();
+ const g=c.createLinearGradient(0,a[1],0,d[1]);g.addColorStop(0,mode==='weed'?'#a39a88':'#c9c1b3');g.addColorStop(1,mode==='weed'?'#8f8573':'#dcd4c6');c.fillStyle=g;c.fill();c.clip();
+ const N=13;let pt=0;
+ for(let k=1;k<=N;k++){const t=Math.pow(k/N,1.6),y=lp(a[1],d[1],t),xl=lp(a[0],d[0],t),xr=lp(b[0],cc[0],t),yA=lp(a[1],d[1],pt),xlA=lp(a[0],d[0],pt),xrA=lp(b[0],cc[0],pt);
+  c.strokeStyle='rgba(70,60,48,.5)';c.lineWidth=.5+t*1.5;c.beginPath();c.moveTo(xl,y);c.lineTo(xr,y);
+  for(const f of (k%2?[.5]:[.25,.75])){c.moveTo(xlA+(xrA-xlA)*f,yA);c.lineTo(xl+(xr-xl)*f,y)}c.stroke();
+  c.fillStyle='rgba(255,255,255,.12)';c.fillRect(Math.min(xl,xlA),yA+1,Math.max(xr,xrA)-Math.min(xl,xlA),(y-yA)*.25);pt=t}
+ if(mode==='weed'){const r=R(91);c.strokeStyle='rgba(50,40,30,.55)';c.lineWidth=1.3;
+  for(let k=0;k<6;k++){let x=lp(a[0],b[0],.5)+(r()-.5)*80,y=lp(a[1],d[1],.2+r()*.7);c.beginPath();c.moveTo(x,y);for(let j=0;j<5;j++){x+=(r()-.5)*18;y+=r()*10;c.lineTo(x,y)}c.stroke()}
+  for(let k=0;k<10;k++){c.fillStyle='rgba(60,50,30,.18)';c.beginPath();c.ellipse(lp(d[0],cc[0],r()),lp(a[1],d[1],.3+r()*.7),20+r()*30,6+r()*8,0,0,7);c.fill()}}
+ c.lineWidth=3;c.strokeStyle='rgba(40,30,20,.45)';c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(d[0],d[1]);c.moveTo(b[0],b[1]);c.lineTo(cc[0],cc[1]);c.stroke();
+ c.restore()}
+function edges(c,L){c.save();c.strokeStyle='rgba(25,18,10,.6)';c.lineWidth=1.8;for(const p of L.ex){if(p===L.walk)continue;c.beginPath();p.slice(2).forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.stroke()}c.restore()}
+function blade(p,x,y,h,w,lean){const tx=x+lean,ty=y-h,cx=x+lean*.3,cy=y-h*.55;p.moveTo(x-w,y);p.quadraticCurveTo(cx-w*.3,cy,tx,ty);p.quadraticCurveTo(cx+w*.3,cy,x+w,y);p.closePath()}
+function blades(c,L,i,mode,r,filt){const y0=L.rows[i],y1=L.rows[i+1],sm=lsc(L,(y0+y1)/2);
+ const sp=mode==='cut'?3.9:mode==='tall'?6.2:6.4,cap=mode==='cut'?7000:3800,n=Math.min(cap,Math.round(L.w*(y1-y0)/(sp*sp*sm*sm)));
+ const pal=mode==='cut'?(i%2?PAL.cutL:PAL.cutD):mode==='tall'?PAL.tall:PAL.weed,S=6;
+ const sl=[...Array(S)].map(()=>pal.map(()=>new Path2D())),heads=new Path2D(),fl=[];
+ for(let k=0;k<n;k++){const x=r()*L.w,y=y0+r()*(y1-y0),s=lsc(L,y),u1=r(),u2=r(),u3=r(),ci=Math.floor(r()*pal.length),hr=r(),fr=r(),wr=r();
+  if(filt&&!filt(y))continue;
+  if(L.ex.some(p=>inPoly(x,y,p))&&!(mode==='weed'&&wr<.05))continue;
+  let h,w,lean;
+  if(mode==='cut'){h=(8+u1*8)*s;w=(1+u2*.7)*s;lean=(u3-.5)*h*.55}
+  else if(mode==='tall'){h=(32+u1*48)*s;w=(1.3+u2*1.2)*s;lean=(u3-.35)*h*.6}
+  else{h=(12+u1*u1*72)*s;w=(1.3+u2*1.4)*s;lean=(u3-.4)*h*.8}
+  blade(sl[Math.min(S-1,Math.floor((y-y0)/(y1-y0)*S))][ci],x,y,h,w,lean);
+  if(mode!=='cut'&&hr<(mode==='tall'?.05:.035)){const hx=x+lean,hy=y-h;heads.moveTo(hx+1.4*s,hy);heads.ellipse(hx,hy,1.4*s,4.5*s,0,0,6.3)}
+  if(mode==='weed'&&fr<.014)fl.push([x,y,s,fr])}
+ sl.forEach(b=>b.forEach((p,j)=>{c.fillStyle=pal[j];c.fill(p)}));
+ c.fillStyle='#b9a466';c.fill(heads);
+ for(const [x,y,s,f] of fl){c.strokeStyle='#4d6a25';c.lineWidth=1.2*s;c.beginPath();c.moveTo(x,y);c.lineTo(x+2*s,y-18*s);c.stroke();
+  if(f<.009){c.fillStyle='#ffcf1f';c.beginPath();c.arc(x+2*s,y-18*s,4*s,0,7);c.fill();c.fillStyle='#f0a812';c.beginPath();c.arc(x+2*s,y-18*s,1.8*s,0,7);c.fill()}
+  else{c.fillStyle='rgba(255,255,255,.88)';c.beginPath();c.arc(x+2*s,y-18*s,4.6*s,0,7);c.fill()}}}
+const mk=(w,h,k)=>{const v=document.createElement('canvas');v.width=Math.max(1,Math.ceil(w*k));v.height=Math.max(1,Math.ceil(h*k));return v};
+
+/* ---------- hero ---------- */
+const HL={w:1600,top:624,bot:900,rows:[624,648,678,716,764,824,900],walk:[[790,620],[850,620],[950,900],[690,900]],beds:[[650,786,616,24],[854,992,616,24]]};
+HL.ex=[HL.walk,...HL.beds.map(b=>bedPts(...b))];
+$('bedsH').innerHTML=beds(HL.beds,21);
+const stage=$('top'),scene=$('scene'),hc=$('lawnCv'),hx=hc.getContext('2d'),sec=$('heroScroll'),NR=6;
+let S=1,OX=0,OY=0,K=0,VX0=0,VX1=1600,C0=null,TL=[],W=0,H=0;
+function build(){
+ C0=mk(1600,340,K);const c=C0.getContext('2d');c.setTransform(K,0,0,K,0,-560*K);
+ const r=R(11);for(let i=0;i<NR;i++)base(c,HL,i,'cut',r);walk(c,HL,'cut');edges(c,HL);for(let i=0;i<NR;i++)blades(c,HL,i,'cut',R(300+i));
+ TL=[];for(let i=0;i<NR;i++){const y0=HL.rows[i],y1=HL.rows[i+1],split=y0+(y1-y0)*.62,yt=y0-85*lsc(HL,y1)-4,h=y1+2-yt;
+  const b=mk(1600,h,K),f=mk(1600,h,K),bc=b.getContext('2d'),fc=f.getContext('2d');
+  bc.setTransform(K,0,0,K,0,-yt*K);fc.setTransform(K,0,0,K,0,-yt*K);
+  base(bc,HL,i,'tall',R(150+i));blades(bc,HL,i,'tall',R(200+i),y=>y<split);blades(fc,HL,i,'tall',R(200+i),y=>y>=split);
+  TL.push({b,f,yt,h,y1,split})}}
+function layout(){W=stage.clientWidth;H=stage.clientHeight;S=Math.max(W/1600,Math.min(H/900,W/600));stage.style.setProperty('--navh',document.querySelector('nav').offsetHeight+'px');OX=(W-1600*S)/2;OY=H-900*S;
+ Object.assign(scene.style,{left:OX+'px',top:OY+'px',width:1600*S+'px',height:900*S+'px'});
+ hc.width=Math.round(W*dpr);hc.height=Math.round(H*dpr);VX0=Math.max(0,-OX/S);VX1=Math.min(1600,(W-OX)/S);
+ const k=Math.min(2,Math.max(.6,S*dpr));if(!K||Math.abs(k-K)/K>.3){K=k;build()}draw(performance.now())}
+function mowState(q){if(q>=1)return{cr:-1};const idx=Math.min(NR-1,Math.floor(q*NR)),t=q*NR-idx,cr=NR-1-idx,dir=idx%2?-1:1;
+ const y0=HL.rows[cr],y1=HL.rows[cr+1],yb=y0+(y1-y0)*.62,ms=lsc(HL,yb)*1.35,a=VX0-160*ms,b=VX1+160*ms,x=dir>0?a+(b-a)*t:b-(b-a)*t;
+ return{cr,dir,x,yb,ms}}
+function grad(c,y0,y1,stops){const g=c.createLinearGradient(0,y0,0,y1);stops.forEach((s,i)=>g.addColorStop(i/(stops.length-1),s));return g}
+function wheel(c,x,y,rad,rot){c.fillStyle='#141517';c.beginPath();c.arc(x,y,rad,0,7);c.fill();
+ c.strokeStyle='#2c2e31';c.lineWidth=2.2;c.beginPath();for(let k=0;k<14;k++){const a=rot+k*Math.PI/7;c.moveTo(x+Math.cos(a)*(rad-3.5),y+Math.sin(a)*(rad-3.5));c.lineTo(x+Math.cos(a)*rad,y+Math.sin(a)*rad)}c.stroke();
+ const g=c.createRadialGradient(x-rad*.2,y-rad*.25,1,x,y,rad*.6);g.addColorStop(0,'#eef0f2');g.addColorStop(1,'#80868d');c.fillStyle=g;c.beginPath();c.arc(x,y,rad*.56,0,7);c.fill();
+ c.strokeStyle='#5d636a';c.lineWidth=1.4;c.beginPath();for(let k=0;k<5;k++){const a=rot+k*1.2566;c.moveTo(x+Math.cos(a)*rad*.2,y+Math.sin(a)*rad*.2);c.lineTo(x+Math.cos(a)*rad*.5,y+Math.sin(a)*rad*.5)}c.stroke();
+ c.fillStyle='#2a2d31';c.beginPath();c.arc(x,y,rad*.17,0,7);c.fill()}
+function mower(c,m,t,moving){const{x,yb,ms,dir}=m,rot=x/ms/15*dir,jit=moving&&!reduce?Math.sin(t*.09)*.45:0;
+ c.save();c.translate(x,yb+jit*ms*.3);c.scale(ms*dir,ms);
+ c.fillStyle='rgba(15,30,8,.38)';c.beginPath();c.ellipse(-18,0,100,8,0,0,7);c.fill();
+ c.strokeStyle='#24272b';c.lineWidth=4.5;c.lineCap='round';c.beginPath();c.moveTo(-50,-40);c.lineTo(-112,-118);c.stroke();
+ c.beginPath();c.moveTo(-58,-30);c.lineTo(-66,-48);c.bezierCurveTo(-92,-70,-122,-68,-128,-52);c.bezierCurveTo(-134,-34,-120,-14,-102,-11);c.lineTo(-62,-13);c.closePath();
+ c.fillStyle=grad(c,-70,-10,['#4a5057','#2a2e33','#1a1d20']);c.fill();
+ c.strokeStyle='rgba(255,255,255,.07)';c.lineWidth=1;c.beginPath();for(let k=-130;k<-60;k+=6){c.moveTo(k,-66);c.lineTo(k+14,-12)}c.stroke();
+ c.strokeStyle='#5c6168';c.lineWidth=2;c.beginPath();c.moveTo(-66,-48);c.bezierCurveTo(-92,-70,-122,-68,-128,-52);c.stroke();
+ wheel(c,-46,-15,15,rot);
+ c.beginPath();c.moveTo(-66,-9);c.lineTo(-63,-27);c.bezierCurveTo(-50,-42,20,-46,50,-38);c.quadraticCurveTo(68,-33,68,-9);c.closePath();
+ c.fillStyle=grad(c,-46,-9,['#ff8a4a','#e2521a','#a8380c']);c.fill();
+ c.strokeStyle='rgba(255,255,255,.45)';c.lineWidth=1.6;c.beginPath();c.moveTo(-58,-30);c.bezierCurveTo(-44,-41,18,-44,46,-37);c.stroke();
+ c.fillStyle='#1f2023';c.fillRect(-66,-13,135,6);
+ c.fillStyle=grad(c,-62,-38,['#555b63','#2f3338','#1d1f23']);c.beginPath();c.roundRect(-24,-60,44,24,5);c.fill();
+ c.fillStyle='#16181b';c.beginPath();c.ellipse(-2,-61,26,6,0,0,7);c.fill();
+ c.strokeStyle='#40454c';c.lineWidth=1.2;c.beginPath();for(let k=-18;k<16;k+=5){c.moveTo(k,-58);c.lineTo(k,-40)}c.stroke();
+ c.fillStyle='#f2c230';c.beginPath();c.roundRect(14,-58,13,12,2);c.fill();
+ c.fillStyle='#c9a11f';c.fillRect(14,-49,13,3);
+ c.strokeStyle='#cfd2d6';c.lineWidth=1;c.beginPath();c.moveTo(-20,-55);c.quadraticCurveTo(-60,-70,-96,-100);c.stroke();
+ c.fillStyle='#e94d12';c.beginPath();c.arc(-2,-66,3.2,0,7);c.fill();
+ wheel(c,50,-12,12.5,rot*1.2);
+ c.strokeStyle='#33373c';c.lineWidth=5;c.beginPath();c.moveTo(-55,-34);c.lineTo(-118,-114);c.stroke();
+ c.strokeStyle='#7a8088';c.lineWidth=1.4;c.beginPath();c.moveTo(-54,-36);c.lineTo(-117,-116);c.stroke();
+ c.strokeStyle='#bfc3c8';c.lineWidth=2.6;c.beginPath();c.moveTo(-104,-96);c.quadraticCurveTo(-96,-106,-110,-118);c.stroke();
+ c.fillStyle='#0e0f10';c.beginPath();c.roundRect(-128,-126,22,13,6);c.fill();c.fillStyle='rgba(255,255,255,.18)';c.fillRect(-124,-124,14,2.5);
+ c.restore()}
+let parts=[],lastX=null,last=0;const pr=R(5);
+function draw(t){
+ const total=sec.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,-sec.getBoundingClientRect().top/Math.max(1,total))),q=Math.min(1,Math.max(0,(p-.03)/.92));
+ const m=mowState(q),c=hx;
+ c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,hc.width,hc.height);if(!C0)return;
+ c.setTransform(S*dpr,0,0,S*dpr,OX*dpr,OY*dpr);
+ c.drawImage(C0,0,560,1600,340);
+ let moving=false;
+ if(m.cr>=0){const dx=lastX===null?0:m.x-lastX;moving=Math.abs(dx)>.4;
+  if(moving&&!reduce&&Math.abs(dx)<300){const n=Math.min(7,Math.abs(dx)*.25+1);for(let k=0;k<n;k++)parts.push({x:m.x-m.dir*(52+pr()*12)*m.ms,y:m.yb-(6+pr()*6)*m.ms,vx:-m.dir*(.6+pr()*2.4)*m.ms,vy:-(1+pr()*2.4)*m.ms,g:.13*m.ms,l:30+pr()*24,s:(1.2+pr()*1.6)*m.ms,c:['#8dc25a','#6fa841','#a7d071','#557f2c'][Math.floor(pr()*4)],fy:m.yb+pr()*6*m.ms})}
+  lastX=m.x}
+ const sw=reduce?0:Math.sin(t/900)*.022,sw2=reduce?0:Math.sin(t/650+1)*.012;
+ const ux=m.cr>=0?(m.dir>0?[m.x,1800]:[-200,m.x]):null;
+ function lay(T,cv,i,clip){c.save();if(clip){c.beginPath();c.rect(clip[0],T.yt,clip[1]-clip[0],T.h+2);c.clip()}const sk=sw+sw2*(i%2?1:-1);if(sk)c.transform(1,0,sk,1,-sk*T.y1,0);c.drawImage(cv,0,T.yt,1600,T.h);c.restore()}
+ for(let i=0;i<NR;i++){const T=TL[i];if(!T)continue;
+  if(m.cr<0||i>m.cr)continue;
+  if(i<m.cr){lay(T,T.b,i);lay(T,T.f,i)}
+  else{lay(T,T.b,i,ux);mower(c,m,t,moving);drawParts(c);lay(T,T.f,i,ux)}}
+ if(m.cr<0)drawParts(c);
+ const n=Math.round(q*100);$('pct').textContent=n>=100?'100%, fresh cut':n+'%';$('barFill').style.width=n+'%';$('hint').style.opacity=p>.02?0:1}
+function drawParts(c){parts=parts.filter(o=>o.l>0);for(const o of parts){c.globalAlpha=Math.min(1,o.l/18);c.fillStyle=o.c;c.save();c.translate(o.x,o.y);c.rotate(o.l*.4);c.fillRect(-o.s,-o.s*.3,o.s*2,o.s*.6);c.restore()}c.globalAlpha=1}
+function stepParts(){for(const o of parts){o.x+=o.vx;o.y+=o.vy;o.vy+=o.g;o.vx*=.97;if(o.y>o.fy){o.y=o.fy;o.vy=0;o.vx*=.5}o.l--}}
+let visible=true,raf=0;
+function loop(t){stepParts();draw(t);raf=visible?requestAnimationFrame(loop):0}
+const heroObs=new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible&&!raf&&!reduce)raf=requestAnimationFrame(loop)});
+heroObs.observe(stage);
+if(reduce)addEventListener('scroll',()=>requestAnimationFrame(draw),{passive:true});
+let rzT;addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(layout,120)});
+layout();
+
+/* ---------- before / after ---------- */
+const BL={w:1200,top:554,bot:700,rows:[554,576,604,642,700],walk:[[592,554],[648,554],[710,700],[530,700]],beds:[[452,588,550,30],[652,790,550,30]]};
+const LA={...BL,ex:[BL.walk,...BL.beds.map(b=>bedPts(...b))]},LB={...BL,ex:[BL.walk]};
+$('bedsA').innerHTML=beds(BL.beds,31);
+$('shagB').innerHTML=shaggy([[440,600,574,70],[640,800,574,70],[150,250,566,40]],44);
+$('lightsA').innerHTML=[.32,.62].flatMap(t=>{const y=554+146*t,s=lsc(BL,y)*1.2,xl=592+(530-592)*t-12,xr=648+(710-648)*t+12;return [xl,xr].map(x=>`<circle cx="${f1(x)}" cy="${f1(y-22*s)}" r="${f1(9*s)}" fill="#ffd98a" opacity=".3"/><rect x="${f1(x-2*s)}" y="${f1(y-24*s)}" width="${f1(4*s)}" height="${f1(24*s)}" fill="#202224"/><rect x="${f1(x-4*s)}" y="${f1(y-28*s)}" width="${f1(8*s)}" height="${f1(4*s)}" rx="1" fill="#2c2f33"/><rect x="${f1(x-2.5*s)}" y="${f1(y-24*s)}" width="${f1(5*s)}" height="${f1(3*s)}" fill="#ffe7a8"/>`)}).join('');
+let baW=0;
+function renderStatic(cv,L,mode,seed){const w=cv.clientWidth;if(!w)return;const k=Math.min(2.2,w/1200*dpr);cv.width=Math.round(1200*k);cv.height=Math.round(700*k);
+ const c=cv.getContext('2d');c.setTransform(k,0,0,k,0,0);const r=R(seed);
+ for(let i=0;i<L.rows.length-1;i++)base(c,L,i,mode,r);walk(c,L,mode);if(mode==='cut')edges(c,L);
+ for(let i=0;i<L.rows.length-1;i++)blades(c,L,i,mode,R(seed*7+i))}
+const ba=$('ba'),rng=$('baRange');
+function renderBA(){const w=ba.clientWidth;if(!w||Math.abs(w-baW)/w<.15)return;baW=w;renderStatic($('cvA'),LA,'cut',61);renderStatic($('cvB'),LB,'weed',71)}
+let baSeen=false;
+const baObs=new IntersectionObserver(es=>{if(es[0].isIntersecting){baSeen=true;renderBA()}},{rootMargin:'600px'});baObs.observe(ba);
+const baRO=new ResizeObserver(()=>{if(baSeen)renderBA()});baRO.observe(ba);
+const setX=v=>{v=Math.min(100,Math.max(0,v));ba.style.setProperty('--x',v+'%');rng.value=v};
+rng.addEventListener('input',()=>setX(+rng.value));
+document.querySelectorAll('.batools button').forEach(b=>b.addEventListener('click',()=>setX(+b.dataset.x)));
+
+/* ---------- services ---------- */
+const svc=[
+ {n:'Mowing and striping',d:'Cut, stripe and blow off walks every visit.',w:45,b:55,u:'per visit',i:'<path d="M6,30H34L38,22H10Z" fill="#ff6b1a"/><circle cx="12" cy="34" r="5" fill="#fff"/><circle cx="32" cy="34" r="5" fill="#fff"/><path d="M10,22L4,6" stroke="#fff" stroke-width="3"/>'},
+ {n:'Edging and trimming',d:'Sharp lines along walks, beds and fences.',w:15,b:18,u:'per visit',i:'<path d="M4,36H40" stroke="#fff" stroke-width="4"/><path d="M10,36V14M18,36V20M26,36V12M34,36V18" stroke="#8fd16a" stroke-width="4"/>'},
+ {n:'Hedge and shrub shaping',d:'Rounded, tidy shrubs kept off your siding.',f:60,u:'from, per job',i:'<ellipse cx="22" cy="26" rx="18" ry="12" fill="#8fd16a"/><path d="M8,8L30,20M8,20L30,8" stroke="#fff" stroke-width="3"/>'},
+ {n:'Mulch and flower beds',d:'Fresh mulch, seasonal color, clean borders.',f:120,u:'from, per job',i:'<path d="M4,34C10,26 34,26 40,34Z" fill="#a0683e"/><circle cx="14" cy="20" r="5" fill="#ff6f9f"/><circle cx="26" cy="16" r="5" fill="#ffd23d"/><circle cx="34" cy="22" r="4" fill="#fff"/>'},
+ {n:'Leaf cleanup',d:'Beds, lawn and gutters cleared each fall.',f:95,u:'from, per job',i:'<ellipse cx="16" cy="20" rx="12" ry="7" fill="#ff9a3d" transform="rotate(-30 16 20)"/><ellipse cx="28" cy="28" rx="11" ry="6" fill="#d9952c" transform="rotate(25 28 28)"/>'},
+ {n:'Sprinkler check',d:'Heads adjusted, leaks fixed, timer set.',f:70,u:'from, per visit',i:'<path d="M20,38V24" stroke="#fff" stroke-width="4"/><path d="M20,22C12,16 8,10 6,4M20,22C28,16 32,10 34,4M20,22V4" stroke="#8fd6ff" stroke-width="3" fill="none"/>'}];
+let freq='w';const cards=$('cards');
+function renderCards(){cards.innerHTML=svc.map(s=>`<div class="card"><svg viewBox="0 0 44 44" aria-hidden="true">${s.i}</svg><h3>${s.n}</h3><p>${s.d}</p><div class="price">$${s.f??(freq==='w'?s.w:s.b)} <small>${s.u}</small></div></div>`).join('')}
+const fW=$('fWeek'),fB=$('fBi');
+fW.addEventListener('click',()=>{freq='w';fW.setAttribute('aria-pressed','true');fB.setAttribute('aria-pressed','false');renderCards()});
+fB.addEventListener('click',()=>{freq='b';fB.setAttribute('aria-pressed','true');fW.setAttribute('aria-pressed','false');renderCards()});
+renderCards();
+
+/* ---------- quote ---------- */
+const adds=[{id:'aEdge',n:'Edging every visit',p:15,per:true},{id:'aHedge',n:'Hedge shaping',p:60},{id:'aMulch',n:'Mulch and flower beds',p:120},{id:'aLeaf',n:'Leaf cleanup',p:95}];
+$('adds').innerHTML=adds.map(a=>`<label for="${a.id}"><input type="checkbox" id="${a.id}">${a.n} (+$${a.p}${a.per?' a visit':''})</label>`).join('');
+const visits={w:4.33,b:2.17,m:1},mult={w:1,b:1.2,m:1.4};
+function quote(){const s=+$('size').value,f=$('freq').value;$('sizeOut').textContent=s.toLocaleString();
+ let pv=Math.round((30+s/1000*2.5)*mult[f]),one=0;adds.forEach(a=>{if($(a.id).checked){a.per?pv+=a.p:one+=a.p}});
+ $('perVisit').textContent='$'+pv;$('perMonth').textContent='$'+Math.round(pv*visits[f]);$('oneTime').textContent='$'+one}
+['size','freq'].forEach(id=>$(id).addEventListener('input',quote));adds.forEach(a=>$(a.id).addEventListener('change',quote));quote();
+$('reqBtn').addEventListener('click',()=>{$('reqOk').style.display='block'});
+
+/* ---------- service area ---------- */
+const towns=[{n:'Pine Hollow',m:8,a:-60,d:'Mon and Thu',x:'This week'},{n:'Bear Creek',m:12,a:20,d:'Mon, Wed and Fri',x:'This week'},{n:'Cedar Ridge',m:15,a:120,d:'Tue and Fri',x:'Next Tuesday'},{n:'Aspen Flats',m:19,a:200,d:'Wednesday',x:'Next Wednesday'},{n:'Granite Falls',m:24,a:270,d:'Tuesday',x:'In two weeks'},{n:'Elk Meadow',m:28,a:330,d:'Thursday',x:'Next Thursday'}];
+const asvg=$('areaSvg'),C=300;let sel=0;
+function area(){
+ const rings=[10,20,30].map((m,i)=>`<circle cx="${C}" cy="${C}" r="${(i+1)*90}" fill="${['#cfe8c4','#dcefd3','#e9f5e3'][i]}" opacity="${1-i*.15}"/>`).reverse().join('')+[10,20,30].map((m,i)=>`<text x="${C}" y="${C-(i+1)*90+20}" text-anchor="middle" font-size="15" fill="#3c5a45" font-family="Barlow">${m} min</text>`).join('');
+ const bs=`<circle cx="${C}" cy="${C}" r="22" fill="#183d22"/><path d="M${C-12},${C+7}L${C-3},${C-9}L${C+2},${C-2}L${C+6},${C-7}L${C+13},${C+7}Z" fill="#fff"/><text x="${C}" y="${C+44}" text-anchor="middle" font-size="15" font-weight="600" fill="#183d22" font-family="Barlow">Our shop</text>`;
+ const t=towns.map((o,i)=>{const r=o.m*9,an=o.a*Math.PI/180,x=C+r*Math.cos(an),y=C+r*Math.sin(an),on=i===sel;
+  return `<g class="town" data-i="${i}" tabindex="0" role="button" aria-label="${o.n}"><line x1="${C}" y1="${C}" x2="${x}" y2="${y}" stroke="${on?'#ff6b1a':'#9fbf98'}" stroke-width="${on?4:2}" stroke-dasharray="${on?'':'6 6'}"/><circle cx="${x}" cy="${y}" r="${on?17:12}" fill="${on?'#ff6b1a':'#2f6b34'}" stroke="#fff" stroke-width="4"/><text x="${x}" y="${y+(y>C?36:-24)}" text-anchor="middle" font-size="17" font-weight="600" fill="#13221a" font-family="Barlow">${o.n}</text></g>`}).join('');
+ asvg.innerHTML=rings+bs+t;
+ const o=towns[sel];$('tName').textContent=o.n;$('tTime').textContent=`About ${o.m} minutes`;$('tDays').textContent=o.d;$('tNext').textContent=o.x;
+ $('chips').innerHTML=towns.map((o,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===sel}">${o.n}</button>`).join('')}
+const pick=e=>{const g=e.target.closest('[data-i]');if(g){sel=+g.dataset.i;area()}};
+asvg.addEventListener('click',pick);$('chips').addEventListener('click',pick);
+asvg.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e)}});
+area();
+
+$('cform').addEventListener('submit',e=>{e.preventDefault();$('cok').style.display='block'});
+}
+</script>
+</body>
+</html>
