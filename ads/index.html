@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Example ads by Raffin Web Design</title>
+<meta name="description" content="Sample social media and flyer ads made by Raffin Web Design for small businesses, with pricing: 1 ad for $20, 2 for $35, 3 for $50.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:17px/1.55 Barlow,system-ui,sans-serif;background:#0d1d12;color:#e6efe4;overflow-x:clip}
+a{color:#ffb487}
+.wrap{max-width:1200px;margin:auto;padding:0 max(4vw,16px)}
+header{padding:28px 0 8px}
+.back{font-weight:600;text-decoration:none}
+h1{font:700 clamp(38px,5.6vw,62px)/1.02 "Barlow Condensed",sans-serif;margin:18px 0 12px;color:#fff}
+h2{font:700 clamp(30px,4vw,44px)/1.05 "Barlow Condensed",sans-serif;margin:0 0 8px;color:#fff}
+.lead{color:#bcd0bf;max-width:62ch;margin:0}
+.note{font-size:14px;color:#8fa694}
+.gallery{display:grid;grid-template-columns:1fr .62fr .9fr;gap:20px;align-items:start;margin:30px 0 8px}
+.ad{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;text-align:left;color:inherit;font:inherit}
+.ad svg{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 14px 40px #0007;transition:transform .2s}
+.ad:hover svg,.ad:focus-visible svg{transform:translateY(-4px)}
+.ad:focus-visible{outline:3px solid #ff6b1a;outline-offset:6px;border-radius:14px}
+.cap{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-weight:600}
+.cap span:last-child{color:#8fa694;font-weight:500;font-size:15px}
+@media(max-width:820px){.gallery{grid-template-columns:1fr 1fr}.gallery .ad:first-child{grid-column:1/-1}}
+@media(max-width:480px){.gallery{grid-template-columns:1fr}}
+.price{padding:56px 0}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.tier{background:#173322;border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:6px;position:relative}
+.tier b{font:800 56px/1 "Barlow Condensed",sans-serif;color:#fff}
+.tier .each{color:#bcd0bf}
+.tier.best{background:#ff6b1a;color:#1b0d03}.tier.best b,.tier.best .each{color:#1b0d03}
+.flag{position:absolute;top:16px;right:16px;background:#1b0d03;color:#fff;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px}
+.tier h3{font:700 24px "Barlow Condensed",sans-serif;margin:0}
+@media(max-width:700px){.tiers{grid-template-columns:1fr}}
+.inc{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:20px}
+.inc div{border:1px solid #26432f;border-radius:14px;padding:14px 16px;color:#d7e6d6}
+.inc strong{display:block;color:#fff}
+.cta{background:#183d22;border-radius:22px;padding:clamp(20px,3vw,32px);display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-bottom:48px}
+.cta p{margin:4px 0 0;color:#bcd0bf}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;background:#ff6b1a;color:#1b0d03;font-weight:600;text-decoration:none}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#viewer{position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center;padding:56px 16px 16px;z-index:50}
+#viewer.on{display:flex}
+#viewer .stage{display:block}
+#viewer svg{display:block;height:calc(100svh - 90px);width:auto;max-width:92vw;border-radius:14px}
+#close{position:absolute;top:12px;right:12px;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:#fff;color:#0d1d12;font:600 16px Barlow,sans-serif;cursor:pointer}
+footer{border-top:1px solid #1f3426;color:#8fa694;font-size:15px;padding:24px 0 36px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <a class="back" href="../">← Raffin Web Design</a>
+ <h1>Ads that make people stop scrolling</h1>
+ <p class="lead">Don't need a website? I can make ads for your business: Instagram and Facebook posts, stories and printable flyers, all in your colors. Tap an ad to see it full size.</p>
+</header>
+
+<section class="gallery" aria-label="Example ads">
+ <button class="ad" type="button" data-t="Square post for Instagram and Facebook">
+<svg viewBox="0 0 1080 1080" role="img" aria-label="Square ad for Summit Edge Lawn Co.: Spring cleanup starts here, first mow and edge 99 dollars, book by March 31.">
+ <defs>
+  <linearGradient id="a1s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f8fd2"/><stop offset="1" stop-color="#cfe7f6"/></linearGradient>
+  <linearGradient id="a1m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7e9cbf"/><stop offset="1" stop-color="#b9cde0"/></linearGradient>
+  <clipPath id="a1c"><rect width="1080" height="1080" rx="0"/></clipPath>
+ </defs>
+ <g clip-path="url(#a1c)">
+ <rect width="1080" height="1080" fill="url(#a1s)"/>
+ <circle cx="900" cy="150" r="70" fill="#fff6d6"/><circle cx="900" cy="150" r="130" fill="#fff6d6" opacity=".25"/>
+ <path d="M0,470L120,380L200,420L330,290L430,380L520,330L640,420L760,300L880,390L980,340L1080,400V560H0Z" fill="url(#a1m)"/>
+ <path d="M330,290L372,330L355,328L340,342L322,326L306,334ZM760,300L800,340L783,336L768,350L752,334L738,342Z" fill="#fff"/>
+ <path d="M0,540C200,500 380,520 540,505C700,490 900,520 1080,500V600H0Z" fill="#3f6b45"/>
+ <g>
+  <path d="M0,560H1080V1080H0Z" fill="#4f8a2b"/>
+  <path d="M470,560H530L330,1080H0V1010Z" fill="#7cb447"/><path d="M590,560H650L1080,960V1080H800Z" fill="#7cb447"/>
+  <path d="M530,560H590L800,1080H330Z" fill="#5f9a34"/>
+  <path d="M0,560H470L0,1010Z" fill="#5f9a34"/><path d="M650,560H1080V960Z" fill="#5f9a34"/>
+ </g>
+ <g transform="translate(700,840) scale(2.1)">
+  <ellipse cx="-10" cy="2" rx="100" ry="9" fill="#173b12" opacity=".45"/>
+  <path d="M-58,-30L-66,-48C-92,-70-122,-68-128,-52C-134,-34-120,-14-102,-11L-62,-13Z" fill="#26292d"/>
+  <circle cx="-46" cy="-15" r="15" fill="#141517"/><circle cx="-46" cy="-15" r="8" fill="#c9cdd1"/>
+  <path d="M-66,-9L-63,-27C-50,-42,20,-46,50,-38Q68,-33,68,-9Z" fill="#ff6b1a"/><path d="M-58,-30C-44,-41,18,-44,46,-37" stroke="#ffb487" stroke-width="2" fill="none"/>
+  <rect x="-66" y="-13" width="135" height="6" fill="#1f2023"/>
+  <rect x="-24" y="-60" width="44" height="24" rx="5" fill="#2f3338"/><ellipse cx="-2" cy="-61" rx="26" ry="6" fill="#16181b"/>
+  <circle cx="50" cy="-12" r="12.5" fill="#141517"/><circle cx="50" cy="-12" r="7" fill="#c9cdd1"/>
+  <path d="M-55,-34L-118,-114" stroke="#33373c" stroke-width="5" stroke-linecap="round"/><rect x="-128" y="-126" width="22" height="13" rx="6" fill="#0e0f10"/>
+ </g>
+ <rect x="56" y="56" width="620" height="420" rx="28" fill="#10301a" opacity=".92"/>
+ <text x="96" y="122" font-family="Barlow, Arial, sans-serif" font-weight="600" font-size="30" fill="#a9d68a">Summit Edge Lawn Co.</text>
+ <text font-family="'Barlow Condensed', 'Arial Narrow', sans-serif" font-weight="800" font-size="104" fill="#fff"><tspan x="92" y="232">Spring cleanup</tspan><tspan x="92" y="330">starts here</tspan></text>
+ <text x="96" y="408" font-family="Barlow, Arial, sans-serif" font-weight="500" font-size="34" fill="#d6e8cf">Mow, edge, beds and leaf haul-away</text>
+ <circle cx="880" cy="560" r="136" fill="#ff6b1a"/><circle cx="880" cy="560" r="120" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="10 10"/>
+ <text x="880" y="530" text-anchor="middle" font-family="Barlow, Arial, sans-serif" font-weight="600" font-size="30" fill="#1b0d03">First mow + edge</text>
+ <text x="880" y="612" text-anchor="middle" font-family="'Barlow Condensed', 'Arial Narrow', sans-serif" font-weight="800" font-size="104" fill="#1b0d03">$99</text>
+ <rect y="980" width="1080" height="100" fill="#10301a"/>
+ <text x="56" y="1043" font-family="Barlow, Arial, sans-serif" font-weight="600" font-size="36" fill="#fff">Book by March 31</text>
+ <text x="1024" y="1043" text-anchor="end" font-family="'Barlow Condensed', 'Arial Narrow', sans-serif" font-weight="700" font-size="44" fill="#ffb487">(555) 214-0187</text>
+ </g>
+</svg>
+  <div class="cap"><span>Square post</span><span>Instagram and Facebook</span></div>
+ </button>
+
+ <button class="ad" type="button" data-t="Story ad for Instagram and Facebook">
+<svg viewBox="0 0 1080 1920" role="img" aria-label="Story ad for Casa Lupe Tacos: Taco Tuesday, 3 tacos for 6 dollars, all day every Tuesday.">
+ <defs><linearGradient id="a2b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a3d"/><stop offset="1" stop-color="#e8551f"/></linearGradient>
+ <radialGradient id="a2t" cx=".5" cy=".35" r=".7"><stop offset="0" stop-color="#ffe7a3"/><stop offset="1" stop-color="#e9b45a"/></radialGradient></defs>
+ <rect width="1080" height="1920" fill="url(#a2b)"/>
+ <path d="M0,0H1080V40Q540,120 0,40Z" fill="#1f5f5b"/>
+ <g id="pp"><path d="M0,40L90,40L45,150Z" fill="#ffd23d"/><path d="M90,52L180,66L128,170Z" fill="#ff4f8b"/><path d="M180,66L270,76L222,186Z" fill="#33c1b5"/><path d="M270,76L360,82L313,196Z" fill="#fff"/><path d="M360,82L450,86L404,202Z" fill="#7b5cff"/><path d="M450,86L540,88L496,206Z" fill="#ffd23d"/></g>
+ <use href="#pp" transform="translate(1080,0) scale(-1,1)"/>
+ <text x="540" y="400" text-anchor="middle" font-family="Barlow, Arial, sans-serif" font-weight="600" font-size="52" fill="#fff4dc">Casa Lupe Tacos</text>
+ <text text-anchor="middle" font-family="'Barlow Condensed', 'Arial Narrow', sans-serif" font-weight="800" font-size="230" fill="#fff8ea"><tspan x="540" y="620">Taco</tspan><tspan x="540" y="830">Tuesday</tspan></text>
+ <g transform="translate(540,1170)">
+  <ellipse cx="0" cy="200" rx="340" ry="34" fill="#7a2a0c" opacity=".35"/>
+  <path d="M-330,150C-330,-90 330,-90 330,150Z" fill="url(#a2t)"/>
+  <g fill="#5c2f17"><circle cx="-200" cy="40" r="44"/><circle cx="-110" cy="10" r="50"/><circle cx="-10" cy="0" r="52"/><circle cx="90" cy="8" r="50"/><circle cx="190" cy="36" r="46"/></g>
+  <g fill="#6fbf3a"><ellipse cx="-220" cy="0" rx="50" ry="22" transform="rotate(-30 -220 0)"/><ellipse cx="-130" cy="-36" rx="52" ry="22" transform="rotate(-12 -130 -36)"/><ellipse cx="-20" cy="-48" rx="54" ry="22"/><ellipse cx="90" cy="-40" rx="52" ry="22" transform="rotate(12 90 -40)"/><ellipse cx="200" cy="-6" rx="50" ry="22" transform="rotate(30 200 -6)"/></g>
+  <g fill="#e63b2e"><circle cx="-170" cy="-30" r="20"/><circle cx="-60" cy="-58" r="20"/><circle cx="40" cy="-62" r="20"/><circle cx="150" cy="-38" r="20"/></g>
+  <g fill="#fff4cf"><circle cx="-110" cy="-56" r="12"/><circle cx="-10" cy="-70" r="12"/><circle cx="100" cy="-58" r="12"/><circle cx="-210" cy="-24" r="11"/><circle cx="210" cy="-22" r="11"/></g>
+  <path d="M-330,150C-330,-20 -170,-60 0,-60C170,-60 330,-20 330,150" fill="none" stroke="#d99b45" stroke-width="16"/>
+  <path d="M-310,150C-300,40 -150,10 0,10C150,10 300,40 310,150Z" fill="url(#a2t)"/>
+  <path d="M-250,120Q-180,90 -120,120M-40,105Q20,80 80,105M150,118Q210,92 260,122" stroke="#d6a052" stroke-width="7" fill="none" stroke-linecap="round"/>
+ </g>
+ <rect x="150" y="1420" width="780" height="190" rx="95" fill="#1f5f5b"/>
+ <text x="540" y="1545" text-anchor="middle" font-family="'Barlow Condensed', 'Arial Narrow', sans-serif" font-weight="800" font-size="120" fill="#ffd23d">3 tacos for $6</text>
+ <text x="540" y="1690" text-anchor="middle" font-family="Barlow, Arial, sans-serif" font-weight="600" font-size="54" fill="#fff8ea">All day, every Tuesday</text>
+ <rect x="290" y="1760" width="500" height="96" rx="48" fill="#fff8ea"/>
+ <text x="540" y="1823" text-anchor="middle" font-family="Barlow, Arial, sans-serif" font-weight="600" font-size="44" fill="#c4441a">Tap to order ahead</text>
+</svg>
+  <div class="cap"><span>Story ad</span><span>Vertical, 9:16</span></div>
+ </button>
+
+ <button class="ad" type="button" data-t="Flyer and feed post">
+<svg viewBox="0 0 1080 1350" role="img" aria-label="Flyer for Gloss and Co. Nails: Holiday glam, 20 percent off gel sets, December 1 to 24, walk-ins welcome.">
+ <defs><linearGradient id="a3b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b163f"/><stop offset="1" stop-color="#3c0b24"/></linearGradient>
+ <linearGradient id="a3g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b3123f"/><stop offset=".45" stop-color="#ff4d7a"/><stop offset="1" stop-color="#8c0d32"/></linearGradient>
+ <linearGradient id="a3c" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c9a24a"/><stop offset=".5" stop-color="#f7e2a1"/><stop offset="1" stop-color="#a9822f"/></linearGradient></defs>
+ <rect width="1080" height="1350" fill="url(#a3b)"/>
+ <circle cx="820" cy="620" r="330" fill="#ff8fb1" opacity=".14"/>
+ <g transform="translate(800,640)">
+  <ellipse cx="0" cy="330" rx="190" ry="26" fill="#1e0512" opacity=".5"/>
+  <rect x="-70" y="-300" width="140" height="210" rx="18" fill="url(#a3c)"/>
+  <rect x="-48" y="-96" width="96" height="40" fill="#e9cf8a"/>
+  <path d="M-170,-60H170Q200,-60 200,-30V290Q200,330 160,330H-160Q-200,330 -200,290V-30Q-200,-60 -170,-60Z" fill="url(#a3g)"/>
+  <path d="M-160,-30V290" stroke="#fff" stroke-opacity=".45" stroke-width="18" stroke-linecap="round"/>
+  <rect x="-120" y="70" width="240" height="120" rx="12" fill="#fff4f7"/>
+  <text x="0" y="122" text-anchor="middle" font-family="'Playfair Display', Georgia, serif" font-style="italic" font-weight="700" font-size="44" fill="#6b163f">Gloss</text>
+  <text x="0" y="166" text-anchor="middle" font-family="Barlow, Arial, sans-serif" font-weight="600" font-size="26" fill="#6b163f">gel color</text>
+ </g>
+ <g fill="#ffe7a1"><path d="M560,330l10,30l30,10l-30,10l-10,30l-10,-30l-30,-10l30,-10z"/><path d="M1000,260l7,21l21,7l-21,7l-7,21l-7,-21l-21,-7l21,-7z"/><path d="M990,980l8,24l24,8l-24,8l-8,24l-8,-24l-24,-8l24,-8z"/></g>
+ <text x="72" y="130" font-family="'Playfair Display', Georgia, serif" font-style="italic" font-weight="700" font-size="58" fill="#ffc7d8">Gloss &amp; Co. Nails</text>
+ <text font-family="'Barlow Condensed', 'Arial Narrow', sans-serif" font-weight="800" font-size="128" fill="#fff"><tspan x="66" y="330">Holiday</tspan><tspan x="66" y="450">glam</tspan></text>
+ <text font-family="'Barlow Condensed', 'Arial Narrow', sans-serif" font-weight="800" font-size="200" fill="#ff8fb1"><tspan x="62" y="660">20%</tspan></text>
+ <text x="72" y="740" font-family="Barlow, Arial, sans-serif" font-weight="600" font-size="56" fill="#fff">off gel sets</text>
+ <text x="72" y="830" font-family="Barlow, Arial, sans-serif" font-weight="500" font-size="40" fill="#ffd3e0">December 1 to 24</text>
+ <rect x="0" y="1160" width="1080" height="190" fill="#ff8fb1"/>
+ <text x="72" y="1240" font-family="Barlow, Arial, sans-serif" font-weight="600" font-size="46" fill="#3c0b24">Walk-ins welcome</text>
+ <text x="72" y="1300" font-family="Barlow, Arial, sans-serif" font-weight="500" font-size="38" fill="#3c0b24">Book online or call (555) 330-2210</text>
+</svg>
+  <div class="cap"><span>Flyer / feed post</span><span>Print or 4:5 post</span></div>
+ </button>
+</section>
+<p class="note">Sample ads for made-up businesses. Yours would use your name, logo, colors, prices and photos.</p>
+
+<section class="price" aria-labelledby="ph">
+ <h2 id="ph">Simple ad pricing</h2>
+ <p class="lead">Pick how many ads you want. Each one is designed for your business, not a template.</p>
+ <div class="tiers">
+  <div class="tier"><h3>1 ad</h3><b>$20</b><span class="each">One post, story or flyer</span></div>
+  <div class="tier"><h3>2 ads</h3><b>$35</b><span class="each">$17.50 each</span></div>
+  <div class="tier best"><span class="flag">Best value</span><h3>3 ads</h3><b>$50</b><span class="each">About $16.67 each, save $10</span></div>
+ </div>
+ <div class="inc">
+  <div><strong>Your brand</strong>Your name, logo, colors and photos.</div>
+  <div><strong>Any size</strong>Square posts, stories, or printable flyers.</div>
+  <div><strong>Ready to post</strong>Sent as image files you can post or print.</div>
+  <div><strong>Pairs with a website</strong>Ads can match the site I build for you.</div>
+ </div>
+</section>
+
+<div class="cta">
+ <div><h2 style="margin:0">Want ads for your business?</h2><p>Reply to my email or text me, and tell me what you're promoting.</p></div>
+ <div><b style="color:#fff">raffinwebdesign@gmail.com</b><br><b style="color:#fff">(440) 429-9193</b></div>
+</div>
+</div>
+<footer><div class="wrap">Raffin Web Design · Tampa, FL · <a href="../summit-edge-lawn/">See an example website</a></div></footer>
+
+<div id="viewer" role="dialog" aria-modal="true" aria-label="Ad preview"><button id="close" type="button">Close</button><div class="stage" id="vstage"></div></div>
+
+<script>
+{
+const v=document.getElementById('viewer'),st=document.getElementById('vstage'),cl=document.getElementById('close');let last=null;
+document.querySelectorAll('.ad').forEach(b=>b.addEventListener('click',()=>{last=b;const s=b.querySelector('svg').cloneNode(true);s.removeAttribute('role');st.replaceChildren(s);v.classList.add('on');cl.focus()}));
+const shut=()=>{v.classList.remove('on');st.replaceChildren();if(last)last.focus()};
+cl.addEventListener('click',shut);v.addEventListener('click',e=>{if(e.target===v)shut()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&v.classList.contains('on'))shut()});
+}
+</script>
+</body>
+</html>
