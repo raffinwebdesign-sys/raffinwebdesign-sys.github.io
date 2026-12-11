@@ -7,6 +7,9 @@ Live site: https://raffinwebdesign-sys.github.io/
 | Folder | Brand | Live link |
 |---|---|---|
 | `summit-edge-lawn/` | Summit Edge Lawn Co. (lawn care demo) | https://raffinwebdesign-sys.github.io/summit-edge-lawn/ |
+| `ads/` | Example ads (sample brands) | https://raffinwebdesign-sys.github.io/ads/ |
+
+Ad pricing: 1 ad $20, 2 ads $35, 3 ads $50.
 
 ## Adding a new brand
 
